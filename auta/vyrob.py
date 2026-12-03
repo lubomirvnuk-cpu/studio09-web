@@ -48,6 +48,30 @@ def pocet_fotiek(slug):
     return len([f for f in os.listdir(d) if re.fullmatch(r'\d\d\.jpg', f)]) if os.path.isdir(d) else 0
 
 
+# Výrez obrázka na zdieľanie: kde sa reže na výšku (0 = vrch fotky, 1 = spodok). Bez zápisu 0.7.
+# Po novom aute pozrieť auta/<slug>/foto/og.jpg – ak je odrezaná strecha, dať menšie číslo; ak kolesá, väčšie.
+OG_VYREZ = {'mercedes-c300e': 0.35, 'mercedes-e220d': 0.4}
+
+
+def og_obrazok(slug, posun=0.7):
+    """Obrázok na zdieľanie (Facebook, WhatsApp…): foto/og.jpg 1200×630 výrez z prvej fotky.
+    posun = kde sa reže na výšku (0 = hore, 1 = dole); autá bývajú v dolnej časti záberu.
+    Vráti krátky odtlačok obsahu – ide do adresy (?v=…), aby Facebook po výmene fotky nebral starú."""
+    import hashlib
+    from PIL import Image
+    d = os.path.join(AUTA, slug, 'foto')
+    im = Image.open(os.path.join(d, '01.jpg')).convert('RGB')
+    w, h = im.size
+    if h * 1200 > w * 630:
+        t = round(w * 630 / 1200); y = round((h - t) * posun); im = im.crop((0, y, w, y + t))
+    else:
+        t = round(h * 1200 / 630); x = (w - t) // 2; im = im.crop((x, 0, x + t, h))
+    im = im.resize((1200, 630), Image.LANCZOS)
+    p = os.path.join(d, 'og.jpg')
+    im.save(p, quality=84, optimize=True)
+    return hashlib.md5(open(p, 'rb').read()).hexdigest()[:8]
+
+
 def stranka(c, vsetky, sablona):
     e = html.escape
     det = c.get('det', {})
@@ -88,7 +112,11 @@ def stranka(c, vsetky, sablona):
             + ', '.join(f'{k.lower()} {v}' for k, v in det.get('viac', [])[:2])
             + (', ' + ', '.join(t.lower() if t != 'Odpočet DPH' else 'možný odpočet DPH' for t in c.get('tags', [])) if c.get('tags') else '')
             + f'. {AVAIL[c["avail"]]} v Bratislave, cena {eur(c["price"])}.').replace(' ', ' ')
-    r = {'TITLE': e(title), 'DESC': e(desc), 'SLUG': c['slug'], 'NAME': e(meno), 'CENA': eur(c['price']),
+    # krátky text pod nadpisom pri zdieľaní – bez názvu a ceny (tie sú už v nadpise)
+    ogdesc = desc[len(meno) + 2:].rsplit(', cena ', 1)[0] + '.'
+    ogimg = f'https://studio09.sk/auta/{c["slug"]}/foto/og.jpg?v={og_obrazok(c["slug"], OG_VYREZ.get(c["slug"], 0.7))}'
+    r = {'TITLE': e(title), 'DESC': e(desc), 'OGDESC': e(ogdesc), 'OGIMG': ogimg, 'CENANUM': str(c['price']),
+         'SLUG': c['slug'], 'NAME': e(meno), 'CENA': eur(c['price']),
          'MAKE': e(c['make']), 'MODEL': e(c['model']), 'TAGS': tags_html, 'SPECS': specs_html, 'PRICE': price,
          'WAURL': wa, 'QR': qr_svg(wa), 'AVAIL': AVAIL[c['avail']], 'DRIVE': e(c['driveLabel']),
          'VYBAVA': vyb_html, 'DALSIE': dal_html, 'MAIN': f'<img src="foto/01.jpg" alt="{e(meno)}">',
