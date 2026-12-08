@@ -42,8 +42,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:c
 .back{display:inline-flex;align-items:center;gap:8px;font-family:Archivo;font-weight:700;font-size:12px;
  letter-spacing:.14em;text-transform:uppercase;color:var(--tyr);text-decoration:none}
 .back:hover .arw{transform:scaleX(-1) translateX(3px)}
-.lbl{display:flex;align-items:center;gap:12px;margin-top:30px;font-family:'Archivo Narrow';font-weight:700;font-size:11px;
- letter-spacing:.2em;text-transform:uppercase;color:var(--tyr)}
+.lbl{display:flex;align-items:center;gap:12px;margin-top:30px;font-family:Archivo;font-weight:600;font-size:11px;
+ letter-spacing:.17em;text-transform:uppercase;color:var(--tyr)}
 .lbl:before{content:"";width:26px;height:2px;background:var(--tyr);flex:none}
 .thd h1{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:clamp(30px,4.6vw,56px);
  line-height:.9;letter-spacing:-.038em;margin-top:16px;max-width:15em}
