@@ -25,12 +25,12 @@ def nz(t):
     t = re.sub(r'(?<![\w&;])([aikosuvzAIKOSUVZ]) (?=\S)', '\\1\u00a0', t)
     t = re.sub(r'(?<=\d) (?=(km|kg|metr|litr|l\b|koňmi|koní|€|%|kilomet|tis|mili|Nm|kWh|kW|\d{3}\b))', '\u00a0', t)
     t = re.sub(r'\bE 220 d\b', 'E\u00a0220\u00a0d', t)
-    t = re.sub(r'\b([eEë])-(?=\w)', '\\1-\u2060', t)      # e-Rifter, E-čko sa nezalomí
-    return t.replace('\u00a0', '&nbsp;').replace('\u2060', '&#8288;')
+    t = re.sub(r'(?<![\w/-])([eEë]-\w+)', r'<nobr>\1</nobr>', t)      # e-Rifter, E-čko sa nezalomí
+    return t.replace('\u00a0', '&nbsp;')
 
 
 def holy(t):
-    return html.unescape(re.sub(r'<[^>]+>', '', t)).replace('\u00a0', ' ').replace('\u2060', '')
+    return html.unescape(re.sub(r'<[^>]+>', '', t)).replace('\u00a0', ' ')
 
 
 def kostra():
