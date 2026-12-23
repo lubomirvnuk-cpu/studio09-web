@@ -23,8 +23,9 @@ LUBO = {"@type": "Person", "name": "Ľubomír Vnuk", "url": WEB + "/#o-projekte"
 def nz(t):
     """nezalomiteľné medzery: jednopísmenové predložky, čísla s jednotkou, názvy modelov"""
     t = re.sub(r'(?<![\w&;])([aikosuvzAIKOSUVZ]) (?=\S)', '\\1\u00a0', t)
-    t = re.sub(r'(?<=\d) (?=(km|kg|metr|litr|l\b|koňmi|koní|€|%|kilomet|tis|mili|sekund|tony|min|Nm|kWh|kW|\d{3}\b))', '\u00a0', t)
+    t = re.sub(r'(?<=\d) (?=(km|kg|hod|metr|litr|l\b|koňmi|koní|€|%|kilomet|tis|mili|sekund|tony|min|Nm|kWh|kW|\d{3}\b))', '\u00a0', t)
     t = re.sub(r'\b([CEV])[ \u00a0](220|300)[ \u00a0]([de])\b', '\\1\u00a0\\2\u00a0\\3', t)
+    t = re.sub(r'\bGLE[ \u00a0]350[ \u00a0]de\b', 'GLE\u00a0350\u00a0de', t)
     t = re.sub(r'(?<![\w/-])([eEëM]-\w+|\d+-tisíc|Mercedes-Benz)', r'<nobr>\1</nobr>', t)      # e-Rifter, E-čko sa nezalomí
     t = t.replace('3.0 TDI', '3.0\u00a0TDI').replace('i4 M50', 'i4\u00a0M50').replace('Hans Zimmer', 'Hans\u00a0Zimmer')
     return t.replace('\u00a0', '&nbsp;')
@@ -68,7 +69,7 @@ def hlava(title, desc, url, img, w, h, ld, typ='article'):
 <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/spolocne.css">
 <link rel="stylesheet" href="/poradna/poradna.css?v=3">
-<link rel="stylesheet" href="/testy/testy.css?v=4">
+<link rel="stylesheet" href="/testy/testy.css?v=5">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
 <script src="/meranie.js" defer></script>
 </head><body class="ts">

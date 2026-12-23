@@ -325,6 +325,59 @@ I4M50 = dict(
     fotky=['01', '02', '03', '05', '07', '09', '10', '11'],
 )
 
+GLE350DE = dict(
+    adresa='mercedes-gle-350de', pas='01', slug='', dalsi='mercedes-c300e', auto='Mercedes GLE 350 de', kod='', celynazov='Mercedes-Benz GLE 350 de 4MATIC (V167)',
+    smer='vpravo', podtitul='medveď do zástrčky', mesiac='júl 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    titulok='Mercedes GLE 350 de: skúsenosti, spotreba a test',
+    popis='Skúsenosti s Mercedesom GLE 350 de: koľko prejde na elektrinu v lete a v zime, koľko nafty si pýta po vybití batérie a na čo sa pozrieť pri kúpe.',
+    hlavna=('01', 'Mercedes GLE 350 de v čiernej metalíze na strnisku pri západe slnka'), karta='01',
+    uvod=['<span class="rp"><i>Rodina:</i> Hmm… Nafta alebo elektrina?</span><span class="rp"><i>GLE 350 de:</i> Áno.</span>',
+          'Toto je Mercedes GLE 350 de 4MATIC zo septembra 2022. Dvojlitrový diesel, elektromotor, spolu 320 koní a batéria s kapacitou 31,2 kWh, akú by mu závideli aj niektoré malé elektromobily.'],
+    telo=[
+        ('text', 'Prvý dojem', [
+            'Nastúpite a hneď viete, kam išli peniaze. Dva veľké displeje, hliník, kľučky a madlá, za ktoré sa dá naozaj chytiť. Sedíte vysoko, vidíte ďaleko a kapota pred vami vás presvedčí, že prednosť máte vy. Nemusí to byť pravda.',
+            'Vzadu je miesta presne na to, aby vám deti nekopali do sedačiek. V tomto aute sa aj zadné sedadlá nastavovali elektricky, každé zvlášť. Mimoriadne praktická vec.',
+            'Kufor má 490 litrov, o 140 menej než bežné naftové GLE, keďže pod podlahou je batéria. Na rodinnú dovolenku vo štvorici už treba trochu skúseností z Tetrisu či ukladania riadu do umývačky.'],
+         ('04', 'Interiér Mercedesu GLE 350 de s dvoma displejmi'), 'fl'),
+        ('veta', 'Diesel do zásuvky robí málokto. Po pár týždňoch s ním <b>nechápem prečo.</b>', ('03', 'Mercedes GLE 350 de zozadu')),
+        ('text', 'Za volantom', [
+            'Plne nabité GLE ide na elektrinu až do 140 km/h. V meste je ticho, ťah prichádza okamžite a dve a pol tony sa rozbieha s ľahkosťou, ktorá k takejto postave vôbec nesedí.',
+            'Keď je energie málo alebo šliapnete naplno, pridá sa diesel. Prechod je hladký, zvuk už menej. Pod veľkou záťažou počuť, že vpredu pracuje štvorvalec. Pri ustálenej jazde po diaľnici ho však prestanete vnímať a na stovku dobehne veľké SUV len za 6,8 sekundy.',
+            'Navigácia si vie elektrinu rozdeliť na trasu a nechať ju na mesto, kde dáva najväčší zmysel. Stačí zadať cieľ a prestať jej do toho hovoriť.'],
+         ('07', 'Volant a prístrojovka Mercedesu GLE 350 de'), ''),
+        ('text', 'Koľko naozaj spotrebuje', [
+            'Po nabití nám prístrojovka v júli ukazovala maximálne 98 km na elektrinu a k tomu asi 800 km na naftu. V teplom počasí som sa reálne na elektrinu dostal na 90 až 100 km, rakúsky magazín Alles Auto nameral 84.',
+            'Bežný týždeň tak prejdete bez nafty, ak máte kde nabíjať. Keď sa batéria minie, diesel si na diaľnici vypýta 6 až 7 litrov. Na auto s hmotnosťou nad 2,5 tony je to úplná paráda, dvojliter od Mercedesu je v tomto frajer.',
+            'V zime rátajte s citeľne menším dojazdom okolo 60 kilometrov.',
+            'Z wallboxu sa nabije do plna približne za 4 hodiny (7,4 kW). Niektoré kusy majú aj rýchlonabíjanie do 60 kW, čo je pri plug-in hybride vzácnosť. Zvážte, či ho potrebujete.'],
+         ('06', 'Nabíjacia zásuvka Mercedesu GLE 350 de'), 'fl'),
+        ('bodyfoto', 'Drobnosti, ktoré mu odpustíte', [
+            ('Zvuk pod plynom', 'Pri predbiehaní počuť štvorvalec. Ku GLE mi to úplne nepasuje, ale kompenzuje to spotreba.'),
+            ('Šírka cez dva metre', 'V starších garážach zložte zrkadlá a zadržte dych.'),
+            ('Dotykové plôšky na volante', 'Reagujú aj vtedy, keď ste nič nechceli. Zvyknete si.'),
+            ('Menší kufor', 'Batéria si zobrala 140 litrov.'),
+            ('Dve palivá, dvojaká starostlivosť', 'Diesel chce servis a AdBlue, batéria zásuvku. Kto nenabíja, vozí 31 kWh len tak na výlet.')],
+         ('05', 'Kufor Mercedesu GLE 350 de'), ''),
+        ('body', 'Na čo sa pozrieť pri kúpe', 'Všeobecne pri tomto modeli (GLE V167, roky 2020 až 2023):', [
+            ('Zvolávacie akcie podľa VIN', 'Nemecký úrad ich pri tomto GLE eviduje takmer tridsať. Väčšina kusov bola na firmu a v servise ich spravili, overiť to však treba.'),
+            ('Nabíjací kábel a zásuvka', 'Vyskúšajte nabíjanie priamo na mieste.'),
+            ('Brzdy', 'Auto často brzdí elektromotorom, kotúče potom korodujú. Pozrite aj zadné.'),
+            ('Podvozok', 'Klopanie na nerovnostiach a vôľa v riadení, taká hmotnosť sa niekde prejaví. Auto so vzduchovým podvozkom má stáť rovno aj po noci na parkovisku. Servis podvozku pri GLE nie je lacná záležitosť, na vzduchu sa viete dostať na cenu menšej jazdenky.'),
+            ('Olej a chladiaca kvapalina', 'Najmä pri vyššom nájazde pozrite, či motor nikde nepresakuje.'),
+            ('Vietor okolo predného skla', 'Na diaľnici počúvajte, či pri stĺpiku nehučí. Vyskytuje sa to často.'),
+            ('Servisná knižka', 'Mercedes chce pri týchto autách servis každý rok, bez ohľadu na to, koľko z toho ste jazdili na elektrinu.')], ''),
+    ],
+    zaver=dict(nadpis='Naše GLE', foto=('02', 'Mercedes GLE 350 de, ktorý predalo Studio09'),
+               text=['Prišlo z Nemecka po jednom majiteľovi, so 142 857 km, kompletnou servisnou históriou v Mercedese a bez náznaku nehody. TÜV ho videl v máji, v júli už malo na tachometri 147 500. Nedalo sa na ňom toľko nejazdiť… Nové zadné brzdy, veľká servisná prehliadka, dve sady kolies. V auguste odišlo k vysmiatemu novému majiteľovi.'],
+               verdikt='Kupujte ho, ak máte kde nabíjať, cez týždeň jazdíte po okolí a párkrát do roka ťaháte rodinu alebo príves cez pol Európy. Utiahne 2 700 kg. Nekupujte ho, ak ho nemáte kde zapojiť. Bežné naftové GLE bude ľahšie, lacnejšie a s väčším kufrom.'),
+    otazky=[('Koľko prejde GLE 350 de na elektrinu?', 'V lete 80 až 100 km, v zime okolo 60. Výrobca uvádza približne 100.'),
+            ('Aká je spotreba s prázdnou batériou?', 'Na diaľnici 6 až 7 litrov nafty, pri rýchlej jazde alebo v meste cez 8.'),
+            ('Dá sa GLE 350 de nabíjať na rýchlonabíjačke?', 'Iba ak má príplatkové rýchlonabíjanie. Potom sa na 80 % dostane asi za 20 minút.'),
+            ('Oplatí sa diesel v plug-in hybride?', 'Ak jazdíte dlhé trasy, áno. Po vybití batérie spotrebuje menej než podobne ťažký benzínový plug-in.')],
+    clanky=[('plug-in-hybrid', 'Plug-in hybrid: čo to je a aké má výhody'), ('wallbox-doma', 'Wallbox doma')],
+    fotky=['01', '02', '03', '04', '05', '06', '07'],
+)
+
 # Už predané autá idú na koniec zoznamu; na titulke a v Poradni sa neukazujú, v /testy/ majú pri mesiaci „predané“.
 # Poradie: v tomto poradí sú na titulke aj v /testy/, prvé dva aj v Poradni. MINI naschvál posledné (Lubo 23. 12.: už má záujemcov).
-TESTY = [C300E, V220D, E220D, RIFTER, TOUAREG, MINI, I4M50]
+TESTY = [C300E, V220D, E220D, RIFTER, TOUAREG, MINI, I4M50, GLE350DE]

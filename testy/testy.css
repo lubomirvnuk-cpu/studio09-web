@@ -29,6 +29,9 @@ body.ts{background:var(--l1);color:var(--ink)}
 .t-uv{padding-top:84px}
 .t-uv .big{font-family:Archivo;font-weight:700;font-size:clamp(23px,2.7vw,36px);line-height:1.22;letter-spacing:-.024em;max-width:23em}
 .t-uv .p{max-width:42em;margin-top:26px}
+.t-uv .big .rp{display:block}
+.t-uv .big .rp+.rp{margin-top:.28em}
+.t-uv .big .rp i{font-style:normal;color:#56627A}
 
 /* úvodný odsek s fotkou vpravo */
 .t-uv.s-fotkou{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
