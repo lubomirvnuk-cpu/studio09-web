@@ -1263,39 +1263,30 @@ header.dark .hlink:hover{color:var(--tyr)}
 .dqkk .dq{margin-top:0}
 .dqkk .lines{align-self:start;margin-bottom:0}
 
-/* ══ TESTY ÁUT ══ */
-#testy{padding:76px 0 0}
-#testy>.inner{padding:0 30px;max-width:1240px}
-#testy .shd{margin-bottom:20px}
+/* ══ TESTY ÁUT — nízky pásik pod ponukou ══ */
+#testy{padding:44px 30px 46px}
+#testy .shd{margin-bottom:24px}
+#testy .shd h3{font-size:clamp(20px,2vw,27px)}
 #testy .pz-all{color:var(--tyr)}
-.tz-p{font-family:Inter;font-weight:400;font-size:17px;line-height:1.6;color:var(--gr3);max-width:36em}
-.tz{display:flex;margin-top:40px;background:var(--ink)}
-.tz-k{position:relative;flex:1 1 0;min-width:0;text-decoration:none;color:var(--l1);display:block}
-.tz-ph{display:block;height:clamp(300px,31vw,480px);overflow:hidden;background:#101828}
-.tz-k:first-child .tz-ph{margin-right:-4.5vw;clip-path:polygon(0 0,100% 0,calc(100% - 9vw + 8px) 100%,0 100%);position:relative;z-index:1}
-.tz-k:last-child .tz-ph{margin-left:-4.5vw;clip-path:polygon(9vw 0,100% 0,100% 100%,8px 100%)}
-.tz-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
-.tz-k:hover .tz-ph img{transform:scale(1.03)}
-.tz-t{display:block;padding:28px 30px 56px;max-width:620px}
-.tz-k:first-child .tz-t{margin-left:auto}
-.tz-t b{display:block;font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:clamp(22px,2.3vw,32px);line-height:.96;letter-spacing:-.032em}
-.tz-t>span{display:block;font-family:Archivo;font-weight:700;font-size:clamp(17px,1.5vw,21px);line-height:1.25;letter-spacing:-.016em;color:var(--tyr);margin-top:10px}
-.tz-t i{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-style:normal;font-family:Archivo;font-weight:800;font-size:13px;letter-spacing:.11em;text-transform:uppercase;border-bottom:2px solid var(--tyr);padding-bottom:6px}
-.tz-k:hover i .arw{transform:translateX(4px)}
-#testy .tz-r{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;padding-bottom:64px}
-.tz-r a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:19px 0 20px;border-top:1px solid rgba(237,241,248,.16);text-decoration:none;color:var(--l1)}
-.tz-r b{font-family:Archivo;font-weight:800;font-size:18px;line-height:1.15;letter-spacing:-.018em}
-.tz-r span{grid-column:1;font-family:Inter;font-size:15px;line-height:1.45;color:var(--gr3)}
-.tz-r .arw{grid-column:2;grid-row:1 / span 2;color:var(--tyr)}
-.tz-r a:hover b{color:var(--tyr)}
-@media(max-width:760px){
- #testy{padding:48px 0 0}
- #testy>.inner{padding:0 18px}
- .tz-p{font-size:15.5px}
- .tz{display:block;margin-top:28px}
- .tz-k:first-child .tz-ph,.tz-k:last-child .tz-ph{height:auto;aspect-ratio:4/3;margin:0;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
- .tz-t{padding:16px 18px 44px}
- #testy .tz-r{grid-template-columns:1fr;padding-bottom:44px}
+.tz{--sk:22px;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 6px}
+.tz a{display:block;text-decoration:none;color:var(--l1)}
+.tz .ph{display:block;height:118px;margin-right:calc(var(--sk)*-1);overflow:hidden;background:#101828;
+ clip-path:polygon(var(--sk) 0,100% 0,calc(100% - var(--sk)) 100%,0 100%)}
+.tz li:first-child .ph{clip-path:polygon(0 0,100% 0,calc(100% - var(--sk)) 100%,0 100%)}
+.tz li:last-child .ph{margin-right:0;clip-path:polygon(var(--sk) 0,100% 0,100% 100%,0 100%)}
+.tz img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.tz a:hover img{transform:scale(1.05)}
+.tz b{display:block;margin-top:13px;padding-right:14px;font-family:Archivo;font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.015em;transition:color .2s}
+.tz a:hover b{color:var(--tyr)}
+.tz .n{display:block;margin-top:5px;padding-right:16px;font-family:Inter;font-size:13px;line-height:1.4;color:var(--gr3)}
+@media(max-width:1000px){
+ #testy{padding:34px 0 36px}
+ #testy>.inner{padding:0}
+ #testy .shd{margin:0 18px 18px}
+ .tz{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 18px;scroll-padding-left:18px}
+ .tz::-webkit-scrollbar{display:none}
+ .tz li{flex:0 0 clamp(158px,44vw,210px);scroll-snap-align:start}
+ .tz .ph{height:108px}
 }
 </style><script src="/meranie.js" defer></script>
 </head><body>
@@ -1368,10 +1359,9 @@ header.dark .hlink:hover{color:var(--tyr)}
 
 <!-- TESTY:START -->
 <section data-hdr="dark" id="testy" class="t-ink2"><div class="inner reveal">
- <div class="shd"><h3>Testujeme autá z&nbsp;ponuky</h3><span class="rule"></span><a class="pz-all" href="/testy/">Všetky testy <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
- <p class="tz-p">Skôr než auto predáme, pár dní s&nbsp;ním jazdíme. Čo sa nám páčilo a&nbsp;čo mu vyčítame, si môžete prečítať.</p>
-</div>
-<div class="tz"><a class="tz-k" href="/testy/mercedes-v220d/"><span class="tz-ph"><img src="/testy/mercedes-v220d/01.jpg" alt="" loading="lazy" width="1440" height="1080"></span><span class="tz-t"><b>Mercedes V&nbsp;220 d</b><span>chata pre siedmich</span><i>Čítať test <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a><a class="tz-k" href="/testy/peugeot-e-rifter/"><span class="tz-ph"><img src="/testy/peugeot-e-rifter/03.jpg" alt="" loading="lazy" width="1440" height="1080"></span><span class="tz-t"><b>Peugeot <nobr>e-Rifter</nobr></b><span>krabica, ktorá šetrí peniaze</span><i>Čítať test <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a></div><div class="inner"><ul class="tz-r"><li><a href="/testy/mercedes-e220d/"><b>Mercedes E&nbsp;220&nbsp;d</b><span>auto, v&nbsp;ktorom sa prestanete ponáhľať</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="/testy/mini-cooper/"><b>MINI Cooper Blackfriars</b><span>besný drobec, z&nbsp;ktorého nechcete vystúpiť</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></div></section>
+ <div class="shd"><h3>Testujeme autá z&nbsp;ponuky</h3><span class="rule"></span><a class="pz-all" href="/testy/">Prečítať testy <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+ <ul class="tz"><li><a href="/testy/mercedes-c300e/"><span class="ph"><img src="/testy/mercedes-c300e/m.jpg" alt="" loading="lazy" width="560" height="420"></span><b>Mercedes C&nbsp;300&nbsp;e</b><span class="n">v&nbsp;utorok elektromobil, v&nbsp;piatok kombi k&nbsp;moru</span></a></li><li><a href="/testy/mercedes-v220d/"><span class="ph"><img src="/testy/mercedes-v220d/m.jpg" alt="" loading="lazy" width="560" height="420"></span><b>Mercedes V&nbsp;220&nbsp;d</b><span class="n">chata pre siedmich</span></a></li><li><a href="/testy/mercedes-e220d/"><span class="ph"><img src="/testy/mercedes-e220d/m.jpg" alt="" loading="lazy" width="560" height="420" style="object-position:50% 40%"></span><b>Mercedes E&nbsp;220&nbsp;d</b><span class="n">auto, v&nbsp;ktorom sa prestanete ponáhľať</span></a></li><li><a href="/testy/peugeot-e-rifter/"><span class="ph"><img src="/testy/peugeot-e-rifter/m.jpg" alt="" loading="lazy" width="560" height="420"></span><b>Peugeot <nobr>e-Rifter</nobr></b><span class="n">krabica, ktorá šetrí peniaze</span></a></li><li><a href="/testy/vw-touareg/"><span class="ph"><img src="/testy/vw-touareg/m.jpg" alt="" loading="lazy" width="560" height="420"></span><b>VW Touareg 3.0&nbsp;TDI</b><span class="n">s&nbsp;pohodlím a&nbsp;rešpektom</span></a></li><li><a href="/testy/mini-cooper/"><span class="ph"><img src="/testy/mini-cooper/m.jpg" alt="" loading="lazy" width="560" height="420"></span><b>MINI Cooper Blackfriars</b><span class="n">besný drobec, z&nbsp;ktorého nechcete vystúpiť</span></a></li></ul>
+</div></section>
 <!-- TESTY:END -->
 <section data-hdr="light" id="sluzby" class="t-light"><div class="inner reveal">
  <div class="shd"><h3>S čím vám<br>pomôžeme</h3><span class="rule"></span></div>
@@ -1817,7 +1807,7 @@ const CARS=[
   tags:["1. majiteľ","Odpočet DPH"],bl:"#1A1D24",gl:"#3B4250"},
 
  {id:"c300e",make:"Mercedes-Benz",model:"C 300 e T Avantgarde",year:2023,price:35790,avail:"skladom",
-  slug:"mercedes-c300e",was:36900,
+  slug:"mercedes-c300e",test:"mercedes-c300e",was:36900,
   det:{viac:[["Výkon","230 kW"],["Prevodovka","9-stupňový automat"],["Pohon","Zadný"],["Farba","Čierna metalíza"]],
    vybava:"Svetlý kožený interiér, otvárateľné panoramatické strešné okno, elektricky nastaviteľné a vyhrievané predné sedadlá, 360° kamera a PARKTRONIC, ambientné osvetlenie, MBUX s veľkým dotykovým displejom, navigácia, Apple CarPlay a Android Auto, elektricky ovládané veko kufra, KEYLESS štart. Kompletná servisná história, servisná prehliadka 9/2026."},
   drive:"phev",driveLabel:"Plug-in hybrid",img:"images-web/car_embedded_02.jpg",
@@ -1875,7 +1865,7 @@ const CARS=[
   tags:["1. majiteľ","Odpočet DPH"],bl:"#132029",gl:"#1E4653"},
 
  {id:"touareg",make:"Volkswagen",model:"Touareg 3.0 TDI 4Motion",year:2013,price:10790,avail:"skladom",
-  slug:"vw-touareg",was:11090,
+  slug:"vw-touareg",test:"vw-touareg",was:11090,
   det:{rok:"5/2013",viac:[["Výkon","180 kW"],["Prevodovka","8-stupňový automat"],["Pohon","4x4"],["Farba","Modrá metalíza"]],
    vybava:"Ťažné zariadenie, digitálna trojzónová klimatizácia, vyhrievané sedadlá, letná aj zimná sada na diskoch, 2 kľúče. Karoséria v originálnom laku, nová STK a EK bez chýb, servisná knižka vyplnená."},
   drive:"diesel",driveLabel:"Diesel",img:"images-web/touareg_2013.jpg",
@@ -2825,7 +2815,7 @@ addEventListener('popstate',()=>{
 });
 /* ═════ PRÍRUČKA — odkazy v rámci stránky, obsah, checklist ═════ */
 document.addEventListener('click',e=>{
- const a=e.target.closest('[data-k]');if(!a)return;e.preventDefault();
+ const a=e.target.closest('#v-prirucka [data-k]');if(!a)return;e.preventDefault(); /* len odkazy v príručke; menu hore má vlastné adresy */
  const el=document.getElementById(a.dataset.k);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
 });
 (function(){

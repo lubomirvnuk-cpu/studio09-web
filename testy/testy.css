@@ -27,6 +27,11 @@ body.ts{background:var(--l1);color:var(--ink)}
 .t-uv .big{font-family:Archivo;font-weight:700;font-size:clamp(23px,2.7vw,36px);line-height:1.22;letter-spacing:-.024em;max-width:23em}
 .t-uv .p{max-width:42em;margin-top:26px}
 
+/* úvodný odsek s fotkou vpravo */
+.t-uv.s-fotkou{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.t-uv.s-fotkou img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.t-uv.s-fotkou .big{font-size:clamp(22px,2.3vw,31px)}
+
 /* text a fotka vedľa seba, strany sa striedajú */
 .rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;margin-top:104px}
 .rw.top{align-items:start}
@@ -56,6 +61,7 @@ body.ts{background:var(--l1);color:var(--ink)}
 .zl{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:34px}
 .zl li{border-top:1px solid rgba(13,18,32,.18);padding:20px 0 26px;font-family:Inter;font-size:16px;line-height:1.64;color:#2B364D}
 .zl b{display:block;font-family:Archivo;font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.018em;color:var(--ink);margin-bottom:7px}
+.zl.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
 .rw .zl{grid-template-columns:1fr;margin-top:0}
 .rw .p+.zl{margin-top:26px}
 .zz>.p.rada{margin-top:14px;padding-top:22px;border-top:1px solid rgba(13,18,32,.18);max-width:none}
@@ -128,6 +134,8 @@ body.ts{background:var(--l1);color:var(--ink)}
  .th-m{margin-top:18px}
  .t-uv{padding-top:52px}
  .ts .p{font-size:16px;line-height:1.68}
+ .t-uv.s-fotkou{grid-template-columns:1fr;gap:32px}
+ .t-uv.s-fotkou img{width:calc(100% + 36px);max-width:none;margin:0 -18px}
  .rw{grid-template-columns:1fr;gap:28px;margin-top:68px}
  .rw.fl .im{order:0}
  .rw .im{margin:0 -18px}
@@ -137,7 +145,7 @@ body.ts{background:var(--l1);color:var(--ink)}
  .vt blockquote{padding:26px 18px 54px}
  .vt blockquote p{font-size:16px;margin-top:16px}
  .zz{margin-top:68px}
- .zl{grid-template-columns:1fr;margin-top:26px}
+ .zl,.zl.tri{grid-template-columns:1fr;margin-top:26px}
  .zl li{padding:17px 0 21px;font-size:15.5px}
  .zl b{font-size:18px}
  .vk{margin-top:68px}

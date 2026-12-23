@@ -1,8 +1,9 @@
 """Texty testov áut. Schvaľuje Lubo (dokument „Testy áut“). Najnovší test je prvý v zozname.
-karta = číslo fotky do prehľadov, smer = kam sa auto na nej pozerá (vlavo/vpravo) – podľa toho sa skosí hrana, aby neodrezala predok."""
+karta = číslo fotky do prehľadov, smer = kam sa auto na nej pozerá (vlavo/vpravo) – podľa toho sa skosí hrana, aby neodrezala predok.
+pas = fotka do pásika na titulke (auto otočené doľava), jej zmenšenina je m.jpg v zložke testu."""
 
 E220D = dict(
-    adresa='mercedes-e220d', slug='mercedes-e220d', dalsi='mercedes-v220d', auto='Mercedes E 220 d', kod='W214', celynazov='Mercedes-Benz E 220 d (W214)',
+    adresa='mercedes-e220d', pas='01', pas_styl=' style="object-position:50% 40%"', slug='mercedes-e220d', dalsi='mercedes-c300e', auto='Mercedes E 220 d', kod='W214', celynazov='Mercedes-Benz E 220 d (W214)',
     smer='vlavo', podtitul='auto, v ktorom sa prestanete ponáhľať', mesiac='október 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='Mercedes E 220 d (W214): skúsenosti, spotreba a test',
     popis='Skúsenosti s Mercedesom E 220 d W214: skutočná spotreba na diaľnici aj v kombinovanej jazde, čo mu vyčítam a čo skontrolovať pri kúpe jazdeného.',
@@ -51,7 +52,7 @@ E220D = dict(
 )
 
 MINI = dict(
-    adresa='mini-cooper', slug='mini-cooper', dalsi='mercedes-e220d', auto='MINI Cooper Blackfriars', kod='', celynazov='MINI Cooper Blackfriars (F56)',
+    adresa='mini-cooper', pas='03', slug='mini-cooper', dalsi='mercedes-e220d', auto='MINI Cooper Blackfriars', kod='', celynazov='MINI Cooper Blackfriars (F56)',
     smer='vpravo', podtitul='besný drobec, z ktorého nechcete vystúpiť', mesiac='december 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='MINI Cooper (F56): skúsenosti, spotreba a spoľahlivosť',
     popis='Skúsenosti s MINI Cooper F56 s trojvalcom 1.5 a automatom: ako jazdí, koľko spotrebuje, čo sa na ňom kazí a na čo sa pozrieť pri kúpe jazdeného.',
@@ -97,7 +98,7 @@ MINI = dict(
 )
 
 RIFTER = dict(
-    adresa='peugeot-e-rifter', slug='peugeot-e-rifter', dalsi='mercedes-v220d', auto='Peugeot e-Rifter', kod='', celynazov='Peugeot e-Rifter 50 kWh',
+    adresa='peugeot-e-rifter', pas='01', slug='peugeot-e-rifter', dalsi='mercedes-v220d', auto='Peugeot e-Rifter', kod='', celynazov='Peugeot e-Rifter 50 kWh',
     smer='vpravo', podtitul='krabica, ktorá šetrí peniaze', mesiac='september 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='Peugeot e-Rifter: skúsenosti, skutočný dojazd a test',
     popis='Skúsenosti s Peugeotom e-Rifter: skutočný dojazd v meste, na diaľnici aj v mraze, nabíjanie, čo mu odpustíte a komu sa hodí.',
@@ -140,7 +141,7 @@ RIFTER = dict(
 )
 
 V220D = dict(
-    adresa='mercedes-v220d', slug='mercedes-v220d', dalsi='peugeot-e-rifter', auto='Mercedes V 220 d', kod='', celynazov='Mercedes-Benz V 220 d (W447)',
+    adresa='mercedes-v220d', pas='01', slug='mercedes-v220d', dalsi='peugeot-e-rifter', auto='Mercedes V 220 d', kod='', celynazov='Mercedes-Benz V 220 d (W447)',
     smer='vlavo', podtitul='chata pre siedmich', mesiac='november 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='Mercedes V 220 d (W447): skúsenosti, spotreba a test',
     popis='Skúsenosti so sedemmiestnym Mercedesom V 220 d: skutočná spotreba, ako jazdí, koľko miesta má pre rodinu a či sa báť nájazdu 179 000 km.',
@@ -180,5 +181,93 @@ V220D = dict(
     fotky=['01', '02', '04', '10', '12', '16', '19', '21'],
 )
 
-# Poradie: prvé dva sú na titulke veľké a v Poradni, ostatné na titulke v riadkoch. MINI naschvál posledné (Lubo 23. 12.: už má záujemcov).
-TESTY = [V220D, RIFTER, E220D, MINI]
+C300E = dict(
+    adresa='mercedes-c300e', pas='02', slug='mercedes-c300e', dalsi='mercedes-e220d', auto='Mercedes C 300 e', kod='', celynazov='Mercedes-Benz C 300 e T (S206)',
+    smer='vpravo', podtitul='v utorok elektromobil, v piatok kombi k moru', mesiac='september 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    titulok='Mercedes C 300 e, plug-in hybrid: skúsenosti, dojazd a test',
+    popis='Skúsenosti s plug-in hybridom Mercedes C 300 e: koľko naozaj prejde na elektrinu, spotreba s vybitou batériou a na čo sa pozrieť pri jazdenom.',
+    hlavna=('01', 'Mercedes C 300 e kombi v čiernej metalíze'), karta='01',
+    uvodfoto=('09', 'Husi za kufrom Mercedesu C 300 e pri jazere'),
+    uvod=['Keď som toto auto fotil, prišli si ho obzrieť husi. Postavili sa za kufor, chvíľu súhlasne kývali hlavami a odišli. Zvyknú to pri ňom robiť aj ľudia.',
+          'Toto je C 300 e kombi z roku 2023. 313 koní a batéria, na ktorú prejde niekoľko dní bez kvapky benzínu.'],
+    telo=[
+        ('text', 'Prvý dojem', [
+            'Zvonka slušná čierna, vnútri svetlá koža. Je to ako sako s peknou podšívkou. Uprostred veľký displej, nad hlavou panoráma, večer jemné svetlo po celej kabíne.',
+            'Svetlá koža má jednu výhodu: každé ráno máte pocit, že ste si priplatili. A nevýhody? Neviem, kde vznikol toľko omieľaný názor, že na bledohnedej vidno špinu a na čiernej nie. Podľa mňa je to skôr naopak.'],
+         ('11', 'Svetlý kožený interiér Mercedesu C 300 e'), 'fl'),
+        ('veta', 'Ráno vyrazíte a <b>nepočujete nič.</b>', ('08', 'Mercedes C 300 e kombi pri jazere'),
+         'Motor spí, auto kĺže a prvých pár dní sa pozeráte na otáčkomer, či ste naozaj naštartovali.'),
+        ('text', 'Za volantom', [
+            'Na elektrinu ide aj po okreske a po obchvate, zvládne ňou aj 140 km/h po diaľnici.',
+            'Potom stúpite na plyn a prebudí sa aj benzín. Prechod takmer necítiť, len sa zrazu pohnete rýchlejšie, než ste mali v pláne. Na stovke ste za 6,2 sekundy. 313 koní v nenápadnom komfortnom kombíku. V zapnutom športovom režime dokonca aj s prekvapivo pekným zvukovým prejavom.'],
+         ('12', 'Volant a prístrojovka Mercedesu C 300 e'), ''),
+        ('text', 'Koľko naozaj prejde na elektrinu', [
+            'Papierovo 107 km. ADAC s rovnakou verziou nameral 84 km, v meste a v miernom počasí sa dá dostať na 90 až 100. Na bežnú cestu do práce a späť to stačí. Ak máte možnosť, doma ho zapojte každý večer a fungujete ako s elektromobilom, bez obmedzení.',
+            'Najčastejšia otázka je, čo keď sa batéria minie. Nič. Ide ďalej ako bežný hybrid.'],
+         ('20', 'Displej Mercedesu C 300 e po nabití: 100 %, dojazd na elektrinu 112 km'), 'fl'),
+        ('bodyfoto', 'Drobnosti, ktoré mu odpustíte', [
+            ('Kufor', 'Batéria si vzala kus miesta. Výrobca udáva pod roletou 360 litrov.'),
+            ('Váha', 'Vyše dve tony cítiť pri prudkom brzdení, pri jazde nie.'),
+            ('Bez rýchlonabíjania', 'Toto auto ho nemá, nabíja sa doma alebo v práci. V máloktorom prípade nám dáva rýchlonabíjanie v plug-ine zmysel, ale proti gustu...'),
+            ('Chce disciplínu', 'Kto nenabíja, vozí batériu ako batožinu.'),
+            ('Jazdný prejav plug-inu', 'Prevodovku kvôli charakteru celého systému cítite aj v čisto elektrickom režime. Chce to zvyk, ak nejakou náhodou prechádzate z čisto elektrického auta.')],
+         ('19', 'Zadné svetlo a označenie C 300 e'), ''),
+        ('body', 'Na čo sa pozrieť pri jazdenom plug-in hybride', '', [
+            ('Zvolávacie akcie', 'Podľa VIN ich overí každý servis Mercedes-Benz.'),
+            ('Servisná história', 'Benzínový motor potrebuje olej, aj keď jazdíte najmä na elektrinu.'),
+            ('Upozornenia na palubnom počítači', 'Ak vidíte akékoľvek varovania o hybridnom systéme, ruky preč.')], ''),
+    ],
+    zaver=dict(nadpis='Naše céčko', foto=('02', 'Mercedes C 300 e T Avantgarde z ponuky Studio09'),
+               text=['Kompletná servisná história, posledná prehliadka v septembri 2026. K tomu 360° kamera, vyhrievané predné sedadlá, elektrický kufor, otvárateľná panoráma či bezkľúčový štart. Stojí 35 790 € s DPH, bez DPH 29 098 €, s možnosťou odpočtu.'],
+               verdikt='Kupujte ho, ak máte kde nabíjať a cez týždeň jazdíte do sto kilometrov denne. Nekupujte ho, ak zásuvku nemáte ani doma, ani v práci. Bola by ho škoda.'),
+    otazky=[('Koľko prejde Mercedes C 300 e na elektrinu?', 'Výrobca udáva pri našom aute 107 km. V bežnej prevádzke rátajte s 80 až 100, v zime a na diaľnici je to menej.'),
+            ('Aká je spotreba s vybitou batériou?', 'Podľa testu ADAC okolo 7,4 litra na 100 km. My sme sa v lete dostali omnoho nižšie, v zime však spotreba rastie.'),
+            ('Má C 300 e rýchlonabíjanie?', 'Bolo to za príplatok. Toto konkrétne auto ho nemá. Z praxe ho v takomto aute považujeme za zbytočné.')],
+    clanky=[('plug-in-hybrid', 'Plug-in hybrid: čo to je a aké má výhody'), ('wallbox-doma', 'Wallbox doma')],
+    fotky=['01', '02', '08', '09', '11', '12', '19'],   # 20.jpg je výrez displeja z poradna/plug-in-hybrid/nabijanie.jpg
+)
+
+TOUAREG = dict(
+    adresa='vw-touareg', pas='01', slug='vw-touareg', dalsi='mercedes-v220d', auto='VW Touareg 3.0 TDI', kod='', celynazov='Volkswagen Touareg 3.0 TDI 4Motion (2013)',
+    smer='vlavo', podtitul='s pohodlím a rešpektom', mesiac='november 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    titulok='VW Touareg 3.0 TDI (2013): skúsenosti, spotreba a test',
+    popis='Skúsenosti s jazdeným VW Touareg 3.0 TDI V6: ako jazdí, koľko spotrebuje, čo utiahne, čo pri ňom strážiť a či je 245 000 km veľa.',
+    hlavna=('03', 'VW Touareg 3.0 TDI 4Motion v tmavomodrej metalíze'), karta='02',
+    uvod=['Do garáže sa nám trochu prekvapivo dostal Touareg z mája 2013. Trojlitrový šesťvalec s 245 koňmi, osemstupňový automat, stály pohon všetkých kolies.',
+          'Väčšinou idem po elektromobiloch a hybridoch, no tento kúsok bol tak zachovalý, že som neodolal.'],
+    telo=[
+        ('text', 'Prvý dojem', [
+            'Tmavomodrá metalíza, žiadne krikľavé chrómy. Zaparkuje pred reštauráciou aj pred lesom a nikde nevyzerá zle.',
+            'Po nastúpení udrie do očí drevený volant. Naozaj drevený. V dobe, keď sú volanty plné dotykových plôšok, som sa ho chytil a nechcel pustiť. Drevený vzor je aj na stredovej konzole, sedadlá sú látkové a na každú vec je tu normálne tlačidlo. Po týždni v moderných autách je to dovolenka. Až som nepokojný z toho, ako dobre sa v ňom cítim.'],
+         ('08', 'Drevený volant VW Touareg'), 'fl'),
+        ('veta', '<b>Šesťvalec.</b> Tým by sa dalo skončiť.', ('17', 'Motor V6 TDI vo VW Touareg')),
+        ('text', 'Za volantom', [
+            'Naftový motor s 550 Nm nekričí a nenaháňa sa, jednoducho odtlačí dve tony, ako keď posuniete stoličku. Na stovke je za necelých osem sekúnd. V kabíne je pri tom ticho, za aké by sa nehanbili ani novšie autá, počuť iba luxusné pobrumkávanie spod kapoty.',
+            'Napadajú mi samé klišé – podvozok žehlí, sedadlá sú ako kreslá a vy zistíte, že sa nemáte kam ponáhľať. Ak áno, stlačte plynový pedál a dostanete jednu po temene.'],
+         ('06', 'Interiér VW Touareg s látkovými sedadlami'), ''),
+        ('text', '', [
+            'A keď treba ťahať? Utiahne tri a pol tony. Ťažné sa tu nevyberá z kufra a nemontuje na kolenách. Stlačíte tlačidlo vzadu v kufri a vysunie sa samo.'],
+         ('15', 'Tlačidlo na vysunutie ťažného zariadenia v kufri VW Touareg'), 'fl'),
+        ('bodyfoto', 'Drobnosti, ktoré mu odpustíte', [
+            ('V meste je ho veľa', 'Je široký a dozadu toho príliš nevidno. Parkovacie senzory nie sú ozdoba. A spotreba? Ešteže nafta trochu zlacnela.'),
+            ('Technika je z roku 2013', 'CarPlay tu nehľadajte. Len rádio a tlačidlá, ktoré sa dajú fyzicky stláčať.'),
+            ('Prevádzka nie je ako pri Fabii', 'Veľké auto, veľké brzdy, veľké pneumatiky, veľké zrenice pri tankovaní.')],
+         ('16', 'Parkovacie senzory na displeji VW Touareg'), ''),
+        ('body', 'Čo pri týchto autách strážiť',
+         'Touareg patrí v štatistikách porúch medzi lepší priemer a na technických kontrolách dopadá veľmi dobre. Pri kúpe by som sa však pozrel na tri veci:', [
+            ('Olej', 'Najčastejšia a najdrahšia výčitka. Na zdvihák a pozrieť, či je motor aj prevodovka suchá.'),
+            ('Rozvody', 'Pri studenom štarte počúvajte. Hrkanie od motora je drahý zvuk.'),
+            ('Vzduchové pruženie, ak ho auto má', 'Pohodlné, ale kompresory odchádzajú. Naše auto má obyčajné pružiny, o jednu veľkú starosť menej.')], ''),
+    ],
+    zaver=dict(nadpis='Náš Touareg', foto=('01', 'VW Touareg 3.0 TDI 4Motion z ponuky Studio09'),
+               text=['Originálny lak, vyplnená servisná knižka, nová STK aj EK bez chýb. Dva kľúče, letná aj zimná sada na diskoch, ťažné zariadenie. Stojí 10 790 €. V januári sa chystáme na servisnú prehliadku, nový majiteľ to bude mať bez starostí.'],
+               verdikt='Kupujte ho, ak ťaháte príves, jazdíte na chatu alebo chcete veľké pohodlné auto za cenu ojazdenej Fabie. Nekupujte ho, ak ste zvyknutí dávať Ferimu „padíka“ za výmenu oleja a nič viac.'),
+    otazky=[('Koľko utiahne Touareg 3.0 TDI?', 'Brzdený príves do 3 500 kg. Pozor na vodičák, na ťažký príves nestačí skupina B.'),
+            ('Je 245 000 km veľa?', 'Na malý benzín áno. Na trojlitrový diesel s vyplnenou servisnou knižkou je to stredný vek.'),
+            ('Koľko spotrebuje?', 'Počítajte v priemere s 8 a viac litrami nafty na 100 kilometrov pri slušnej jazde. Nie je to málo, no sadnite si, prejdite pár kilometrov a pochopíte.')],
+    clanky=[('kupa-auta-od-predajcu-alebo-sukromnej-osoby', 'Auto zo zahraničia: od predajcu, alebo od súkromníka?'), ('leasing-dovezeneho-auta', 'Leasing dovezeného auta')],
+    fotky=['01', '02', '03', '06', '08', '15', '16', '17'],
+)
+
+# Poradie: v tomto poradí sú na titulke aj v /testy/, prvé dva aj v Poradni. MINI naschvál posledné (Lubo 23. 12.: už má záujemcov).
+TESTY = [C300E, V220D, E220D, RIFTER, TOUAREG, MINI]

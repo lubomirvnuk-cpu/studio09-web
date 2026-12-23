@@ -24,8 +24,9 @@ def nz(t):
     """nezalomiteľné medzery: jednopísmenové predložky, čísla s jednotkou, názvy modelov"""
     t = re.sub(r'(?<![\w&;])([aikosuvzAIKOSUVZ]) (?=\S)', '\\1\u00a0', t)
     t = re.sub(r'(?<=\d) (?=(km|kg|metr|litr|l\b|koňmi|koní|€|%|kilomet|tis|mili|Nm|kWh|kW|\d{3}\b))', '\u00a0', t)
-    t = re.sub(r'\bE 220 d\b', 'E\u00a0220\u00a0d', t)
-    t = re.sub(r'(?<![\w/-])([eEë]-\w+)', r'<nobr>\1</nobr>', t)      # e-Rifter, E-čko sa nezalomí
+    t = re.sub(r'\b([CEV])[ \u00a0](220|300)[ \u00a0]([de])\b', '\\1\u00a0\\2\u00a0\\3', t)
+    t = re.sub(r'(?<![\w/-])([eEë]-\w+|Mercedes-Benz)', r'<nobr>\1</nobr>', t)      # e-Rifter, E-čko sa nezalomí
+    t = t.replace('3.0 TDI', '3.0\u00a0TDI')
     return t.replace('\u00a0', '&nbsp;')
 
 
@@ -67,7 +68,7 @@ def hlava(title, desc, url, img, w, h, ld, typ='article'):
 <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/spolocne.css">
 <link rel="stylesheet" href="/poradna/poradna.css?v=3">
-<link rel="stylesheet" href="/testy/testy.css?v=2">
+<link rel="stylesheet" href="/testy/testy.css?v=3">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
 <script src="/meranie.js" defer></script>
 </head><body class="ts">
@@ -93,7 +94,7 @@ def img(t, n, alt, lazy=True):
 
 
 def zoznam(polozky):
-    return '<ul class="zl">' + ''.join(f'<li><b>{nz(a)}</b>{nz(b)}</li>' for a, b in polozky) + '</ul>'
+    return f'<ul class="zl{" tri" if len(polozky) == 3 else ""}">' + ''.join(f'<li><b>{nz(a)}</b>{nz(b)}</li>' for a, b in polozky) + '</ul>'
 
 
 def blok(t, b):
@@ -112,7 +113,7 @@ def blok(t, b):
     if k == 'bodyfoto':  # ('bodyfoto', nadpis, [(tučné, text)], (fotka, alt), strana)
         h, pol, f, strana = b[1:5]
         uvod = ''.join(p(x) for x in b[5]) if len(b) > 5 else ''
-        return f'<div class="rw top {strana}"><div class="im vys">{img(t, *f)}</div><div><h2>{nz(h)}</h2>{uvod}{zoznam(pol)}</div></div>'
+        return f'<div class="rw top {strana}"><div class="im{" vys" if len(pol) > 3 else ""}">{img(t, *f)}</div><div><h2>{nz(h)}</h2>{uvod}{zoznam(pol)}</div></div>'
     raise ValueError(k)
 
 
@@ -148,7 +149,7 @@ def stranka(t, auto, ine, hd, ft):
   <p class="th-m">Test: {t["mesiac"]}<br>Ľubomír Vnuk</p></div>
 </section>
 <article><div class="tw">
-<div class="t-uv"><p class="big">{nz(t["uvod"][0])}</p>{"".join(p(x) for x in t["uvod"][1:])}</div>
+<div class="t-uv{" s-fotkou" if t.get("uvodfoto") else ""}"><div><p class="big">{nz(t["uvod"][0])}</p>{"".join(p(x) for x in t["uvod"][1:])}</div>{img(t, *t["uvodfoto"]) if t.get("uvodfoto") else ""}</div>
 {chr(10).join(blok(t, b) for b in t["telo"])}
 </div>
 <section class="vk"><div class="vk-in"><div><h2>{nz(t["zaver"]["nadpis"])}</h2>{"".join(p(x) for x in t["zaver"]["text"])}<p class="rz">{nz(t["zaver"]["verdikt"])}</p></div>{kr}</div></section>
@@ -180,15 +181,12 @@ def zoznam_testov(testy, hd, ft):
 
 
 def titulka(testy):
-    d = sorted(testy[:2], key=lambda t: t['smer'] == 'vpravo')   # auto otočené doľava ide vľavo
-    pol = ''.join(f'<a class="tz-k" href="/testy/{t["adresa"]}/"><span class="tz-ph"><img src="/testy/{t["adresa"]}/{t["karta"]}.jpg" alt="" loading="lazy" width="1440" height="1080"></span>'
-                  f'<span class="tz-t"><b>{nz(t["auto"])}</b><span>{nz(t["podtitul"])}</span><i>Čítať test {ARW}</i></span></a>' for t in d)
-    zvysok = ''.join(f'<li><a href="/testy/{t["adresa"]}/"><b>{nz(t["auto"])}</b><span>{nz(t["podtitul"])}</span>{ARW}</a></li>' for t in testy[2:])
-    zvysok = f'<div class="inner"><ul class="tz-r">{zvysok}</ul></div>' if zvysok else ''
+    """nízky pásik všetkých testov; m.jpg = zmenšená fotka „pas“, autá na nej majú ísť doľava (skosená hrana potom nereže predok)"""
+    pol = ''.join(f'<li><a href="/testy/{t["adresa"]}/"><span class="ph"><img src="/testy/{t["adresa"]}/m.jpg" alt="" loading="lazy" width="560" height="420"{t.get("pas_styl", "")}></span>'
+                  f'<b>{nz(t["auto"])}</b><span class="n">{nz(t["podtitul"])}</span></a></li>' for t in testy)
     return (f'<!-- TESTY:START -->\n<section data-hdr="dark" id="testy" class="t-ink2"><div class="inner reveal">\n'
-            f' <div class="shd"><h3>Testujeme autá z{"&nbsp;"}ponuky</h3><span class="rule"></span><a class="pz-all" href="/testy/">Všetky testy {ARW}</a></div>\n'
-            f' <p class="tz-p">{nz("Skôr než auto predáme, pár dní s ním jazdíme. Čo sa nám páčilo a čo mu vyčítame, si môžete prečítať.")}</p>\n</div>\n'
-            f'<div class="tz">{pol}</div>{zvysok}</section>\n<!-- TESTY:END -->')
+            f' <div class="shd"><h3>Testujeme autá z{"&nbsp;"}ponuky</h3><span class="rule"></span><a class="pz-all" href="/testy/">Prečítať testy {ARW}</a></div>\n'
+            f' <ul class="tz">{pol}</ul>\n</div></section>\n<!-- TESTY:END -->')
 
 
 def poradna(testy):
