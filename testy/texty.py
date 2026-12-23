@@ -4,10 +4,10 @@ pas = fotka do pásika na titulke (auto otočené doľava), jej zmenšenina je m
 
 E220D = dict(
     adresa='mercedes-e220d', pas='01', pas_styl=' style="object-position:50% 40%"', slug='mercedes-e220d', dalsi='mercedes-c300e', auto='Mercedes E 220 d', kod='W214', celynazov='Mercedes-Benz E 220 d (W214)',
-    smer='vlavo', podtitul='auto, v ktorom sa prestanete ponáhľať', mesiac='október 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    smer='vpravo', podtitul='auto, v ktorom sa prestanete ponáhľať', mesiac='október 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='Mercedes E 220 d (W214): skúsenosti, spotreba a test',
     popis='Skúsenosti s Mercedesom E 220 d W214: skutočná spotreba na diaľnici aj v kombinovanej jazde, čo mu vyčítam a čo skontrolovať pri kúpe jazdeného.',
-    hlavna=('01', 'Mercedes E 220 d W214 v čiernej metalíze, pohľad spredu'), karta='01',
+    hlavna=('01', 'Mercedes E 220 d W214 v čiernej metalíze, pohľad spredu'), karta='02',
     uvod=['Niektoré autá vás chcú ohromiť. E-čko vás chce upokojiť. Sadnete si, zavriete dvere a svet zrazu hovorí tichšie.',
           'Toto je E 220 d Avantgarde z novembra 2025. Má mimoriadne vydarený dvojlitrový diesel so 197 koňmi, k nemu malý elektromotor, deväťstupňový automat a pohon zadných kolies.'],
     telo=[
@@ -99,10 +99,10 @@ MINI = dict(
 
 RIFTER = dict(
     adresa='peugeot-e-rifter', pas='01', slug='peugeot-e-rifter', dalsi='mercedes-v220d', auto='Peugeot e-Rifter', kod='', celynazov='Peugeot e-Rifter 50 kWh',
-    smer='vpravo', podtitul='krabica, ktorá šetrí peniaze', mesiac='september 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    smer='vlavo', podtitul='krabica, ktorá šetrí peniaze', mesiac='september 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='Peugeot e-Rifter: skúsenosti, skutočný dojazd a test',
     popis='Skúsenosti s Peugeotom e-Rifter: skutočný dojazd v meste, na diaľnici aj v mraze, nabíjanie, čo mu odpustíte a komu sa hodí.',
-    hlavna=('07', 'Peugeot e-Rifter Allure s otvorenými posuvnými dverami'), karta='03',
+    hlavna=('07', 'Peugeot e-Rifter Allure s otvorenými posuvnými dverami'), karta='01',
     uvod=['S e-Rifterom vám pred kaviarňou nikto závidieť nebude. Pred obchodom s nábytkom áno. A to ešte nevideli tabuľku s nákladmi.',
           'Toto je e-Rifter Allure z júna 2025. Elektromobil so 136 koňmi a 52 kWh batériou je bohužiaľ často prehliadanou voľbou, pritom ide o mimoriadne univerzálne auto, ktoré poteší podnikateľov i rodiny.'],
     telo=[
@@ -229,10 +229,10 @@ C300E = dict(
 
 TOUAREG = dict(
     adresa='vw-touareg', pas='01', slug='vw-touareg', dalsi='mercedes-v220d', auto='VW Touareg 3.0 TDI', kod='', celynazov='Volkswagen Touareg 3.0 TDI 4Motion (2013)',
-    smer='vlavo', podtitul='s pohodlím a rešpektom', mesiac='november 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    smer='vpravo', podtitul='s pohodlím a rešpektom', mesiac='november 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='VW Touareg 3.0 TDI (2013): skúsenosti, spotreba a test',
     popis='Skúsenosti s jazdeným VW Touareg 3.0 TDI V6: ako jazdí, koľko spotrebuje, čo utiahne, čo pri ňom strážiť a či je 245 000 km veľa.',
-    hlavna=('03', 'VW Touareg 3.0 TDI 4Motion v tmavomodrej metalíze'), karta='02',
+    hlavna=('03', 'VW Touareg 3.0 TDI 4Motion v tmavomodrej metalíze'), karta='03',
     uvod=['Do garáže sa nám trochu prekvapivo dostal Touareg z mája 2013. Trojlitrový šesťvalec s 245 koňmi, osemstupňový automat, stály pohon všetkých kolies.',
           'Väčšinou idem po elektromobiloch a hybridoch, no tento kúsok bol tak zachovalý, že som neodolal.'],
     telo=[
@@ -327,10 +327,10 @@ I4M50 = dict(
 
 GLE350DE = dict(
     adresa='mercedes-gle-350de', pas='01', slug='', dalsi='mercedes-c300e', auto='Mercedes GLE 350 de', kod='', celynazov='Mercedes-Benz GLE 350 de 4MATIC (V167)',
-    smer='vpravo', podtitul='medveď do zástrčky', mesiac='júl 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    smer='vlavo', podtitul='medveď do zástrčky', mesiac='júl 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='Mercedes GLE 350 de: skúsenosti, spotreba a test',
     popis='Skúsenosti s Mercedesom GLE 350 de: koľko prejde na elektrinu v lete a v zime, koľko nafty si pýta po vybití batérie a na čo sa pozrieť pri kúpe.',
-    hlavna=('01', 'Mercedes GLE 350 de v čiernej metalíze na strnisku pri západe slnka'), karta='01',
+    hlavna=('01', 'Mercedes GLE 350 de v čiernej metalíze na strnisku pri západe slnka'), karta='08',
     uvod=['<span class="rp"><i>Rodina:</i> Hmm… Nafta alebo elektrina?</span><span class="rp"><i>GLE 350 de:</i> Áno.</span>',
           'Toto je Mercedes GLE 350 de 4MATIC zo septembra 2022. Dvojlitrový diesel, elektromotor, spolu 320 koní a batéria s kapacitou 31,2 kWh, akú by mu závideli aj niektoré malé elektromobily.'],
     telo=[
@@ -375,9 +375,12 @@ GLE350DE = dict(
             ('Dá sa GLE 350 de nabíjať na rýchlonabíjačke?', 'Iba ak má príplatkové rýchlonabíjanie. Potom sa na 80 % dostane asi za 20 minút.'),
             ('Oplatí sa diesel v plug-in hybride?', 'Ak jazdíte dlhé trasy, áno. Po vybití batérie spotrebuje menej než podobne ťažký benzínový plug-in.')],
     clanky=[('plug-in-hybrid', 'Plug-in hybrid: čo to je a aké má výhody'), ('wallbox-doma', 'Wallbox doma')],
-    fotky=['01', '02', '03', '04', '05', '06', '07'],
+    fotky=['01', '02', '03', '04', '05', '06', '07', '08'],
 )
 
-# Už predané autá idú na koniec zoznamu; na titulke a v Poradni sa neukazujú. V /testy/ bez poznámky o predaji (Lubo 23. 12.).
-# Poradie: v tomto poradí sú na titulke aj v /testy/, prvé dva aj v Poradni. MINI naschvál posledné (Lubo 23. 12.: už má záujemcov).
-TESTY = [C300E, V220D, E220D, RIFTER, TOUAREG, MINI, I4M50, GLE350DE]
+# Poradie v sekcii /testy/ (určil Lubo 23. 12.). Fotky „karta“ sú vybrané tak, aby sa strany striedali: vľavo, vpravo, vľavo…
+TESTY = [I4M50, E220D, GLE350DE, C300E, V220D, MINI, RIFTER, TOUAREG]
+
+# Pásik „Testujeme autá z ponuky“ na titulke, prvé dva aj v Poradni. Len autá v ponuke, predané vypadnú samy.
+# MINI naschvál posledné (Lubo 23. 12.: už má záujemcov).
+TITULKA = [C300E, V220D, E220D, RIFTER, TOUAREG, MINI]

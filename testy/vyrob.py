@@ -12,7 +12,7 @@ KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(KOREN, 'auta'), os.path.join(KOREN, 'testy')]
 sys.dont_write_bytecode = True
 from vyrob import nacitaj_auta, eur          # noqa: E402
-from texty import TESTY                      # noqa: E402
+from texty import TESTY, TITULKA             # noqa: E402
 
 WEB = 'https://studio09.sk'
 ARW = '<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
@@ -210,7 +210,7 @@ def main():
     for t in TESTY:
         a = auta.get(t['slug'])
         t['predane'] = not (a and a['avail'] in ('skladom', 'pripravujeme', 'rezervovane'))
-    ponuka = [t for t in TESTY if not t['predane']]
+    ponuka = [t for t in TITULKA if not t['predane']]
     for t in TESTY:
         ine = [x for x in TESTY if x['adresa'] == t['dalsi']]
         d = os.path.join(KOREN, 'testy', t['adresa']); os.makedirs(d, exist_ok=True)
