@@ -230,3 +230,18 @@ body.ix{background:var(--l1);color:var(--ink);--gr2:#4E5B74}
  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tyr3)}
 .karty a:hover i .arw{transform:translateX(3px)}
 @media(max-width:700px){.karty{grid-template-columns:1fr;gap:40px}.grp{margin-top:48px}}
+
+/* fotka v texte a auto z ponuky pod článkom (2026-12) */
+.foto{margin-top:26px}
+.foto img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--ink2)}
+.foto figcaption{font-family:Inter;font-weight:400;font-size:13px;line-height:1.55;color:var(--gr2);margin-top:10px}
+.cta.auto{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);padding:0}
+.auto-ph{display:block;border:0 !important}
+.auto-ph img{display:block;width:100%;height:100%;min-height:230px;object-fit:cover}
+.auto-t{padding:26px 26px 28px}
+.auto dl{display:grid;grid-template-columns:repeat(3,auto);gap:0 18px;margin-top:18px}
+.auto dl div{border-top:1px solid rgba(237,241,248,.16);padding-top:9px}
+.auto dt{font-family:Inter;font-size:12.5px;color:var(--gr2)}
+.auto dd{font-family:Archivo;font-weight:800;font-size:15px;color:var(--l1);margin-top:3px;white-space:nowrap}
+.auto .btn{padding:0 18px;flex:1 1 auto}
+@media(max-width:600px){.cta.auto{grid-template-columns:minmax(0,1fr)}.auto-ph img{height:auto;min-height:0;aspect-ratio:16/10}.auto-t{padding:20px 18px 24px}.auto dl{gap:0 12px}}
