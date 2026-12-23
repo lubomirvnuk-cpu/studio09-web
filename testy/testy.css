@@ -35,11 +35,19 @@ body.ts{background:var(--l1);color:var(--ink)}
 .rw.fl .im{order:2}
 .rw .im.vys img,.rw.vysoka .im img{aspect-ratio:4/5}
 
+/* tabuľka v texte */
+.tb{width:100%;border-collapse:collapse;margin:24px 0 26px;border-top:2px solid var(--tyr3);font-variant-numeric:tabular-nums}
+.tb th,.tb td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid rgba(13,18,32,.18);font-family:Archivo;font-size:16px;color:var(--ink)}
+.tb thead th{font-weight:600;font-size:14px;color:var(--gr1);vertical-align:bottom}
+.tb tbody th{font-weight:600}
+.tb td{font-weight:800;font-size:18px;letter-spacing:-.015em;white-space:nowrap}
+
 /* veta cez celú šírku */
 .vt{position:relative;margin-top:104px;background:var(--ink);overflow:hidden}
 .vt img{position:absolute;inset:0 0 0 44%;width:56%;height:100%;object-fit:cover;display:block;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
 .vt blockquote{position:relative;max-width:1240px;margin:0 auto;padding:92px 30px;font-family:Archivo;font-weight:800;font-size:clamp(25px,2.9vw,40px);line-height:1.12;letter-spacing:-.028em;color:var(--l1)}
 .vt blockquote span{display:block;max-width:12.6em}
+.vt blockquote p{font-family:Inter;font-weight:400;font-size:17px;line-height:1.66;letter-spacing:0;color:var(--gr3);max-width:29em;margin-top:22px}
 .vt blockquote b{color:var(--tyr);font-weight:800}
 
 /* výčitky a rady pri kúpe */
@@ -127,6 +135,7 @@ body.ts{background:var(--l1);color:var(--ink)}
  .vt{margin-top:68px}
  .vt img{position:static;width:100%;height:auto;aspect-ratio:4/3;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
  .vt blockquote{padding:26px 18px 54px}
+ .vt blockquote p{font-size:16px;margin-top:16px}
  .zz{margin-top:68px}
  .zl{grid-template-columns:1fr;margin-top:26px}
  .zl li{padding:17px 0 21px;font-size:15.5px}

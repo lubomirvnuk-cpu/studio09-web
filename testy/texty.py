@@ -2,7 +2,7 @@
 karta = číslo fotky do prehľadov, smer = kam sa auto na nej pozerá (vlavo/vpravo) – podľa toho sa skosí hrana, aby neodrezala predok."""
 
 E220D = dict(
-    adresa='mercedes-e220d', slug='mercedes-e220d', auto='Mercedes E 220 d', kod='W214', celynazov='Mercedes-Benz E 220 d (W214)',
+    adresa='mercedes-e220d', slug='mercedes-e220d', dalsi='mercedes-v220d', auto='Mercedes E 220 d', kod='W214', celynazov='Mercedes-Benz E 220 d (W214)',
     smer='vlavo', podtitul='auto, v ktorom sa prestanete ponáhľať', mesiac='október 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='Mercedes E 220 d (W214): skúsenosti, spotreba a test',
     popis='Skúsenosti s Mercedesom E 220 d W214: skutočná spotreba na diaľnici aj v kombinovanej jazde, čo mu vyčítam a čo skontrolovať pri kúpe jazdeného.',
@@ -51,7 +51,7 @@ E220D = dict(
 )
 
 MINI = dict(
-    adresa='mini-cooper', slug='mini-cooper', auto='MINI Cooper Blackfriars', kod='', celynazov='MINI Cooper Blackfriars (F56)',
+    adresa='mini-cooper', slug='mini-cooper', dalsi='mercedes-e220d', auto='MINI Cooper Blackfriars', kod='', celynazov='MINI Cooper Blackfriars (F56)',
     smer='vpravo', podtitul='besný drobec, z ktorého nechcete vystúpiť', mesiac='december 2026', zverejnene='2026-12-23', upravene='2026-12-23',
     titulok='MINI Cooper (F56): skúsenosti, spotreba a spoľahlivosť',
     popis='Skúsenosti s MINI Cooper F56 s trojvalcom 1.5 a automatom: ako jazdí, koľko spotrebuje, čo sa na ňom kazí a na čo sa pozrieť pri kúpe jazdeného.',
@@ -96,4 +96,89 @@ MINI = dict(
     fotky=['01', '03', '04', '10', '17', '19'],
 )
 
-TESTY = [MINI, E220D]
+RIFTER = dict(
+    adresa='peugeot-e-rifter', slug='peugeot-e-rifter', dalsi='mercedes-v220d', auto='Peugeot e-Rifter', kod='', celynazov='Peugeot e-Rifter 50 kWh',
+    smer='vpravo', podtitul='krabica, ktorá šetrí peniaze', mesiac='september 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    titulok='Peugeot e-Rifter: skúsenosti, skutočný dojazd a test',
+    popis='Skúsenosti s Peugeotom e-Rifter: skutočný dojazd v meste, na diaľnici aj v mraze, nabíjanie, čo mu odpustíte a komu sa hodí.',
+    hlavna=('07', 'Peugeot e-Rifter Allure s otvorenými posuvnými dverami'), karta='03',
+    uvod=['S e-Rifterom vám pred kaviarňou nikto závidieť nebude. Pred obchodom s nábytkom áno. A to ešte nevideli tabuľku s nákladmi.',
+          'Toto je e-Rifter Allure z júna 2025. Elektromobil so 136 koňmi a 52 kWh batériou je bohužiaľ často prehliadanou voľbou, pritom ide o mimoriadne univerzálne auto, ktoré poteší podnikateľov i rodiny.'],
+    telo=[
+        ('text', 'Prvý dojem', [
+            'Posuvné dvere sú vynález, ktorý oceníte prvýkrát na tesnom parkovisku. Deti ich môžu otvoriť, ako chcú, a susedovo auto to prežije. Kufor má 775 litrov a po sklopení sedadiel 3 000. V Bratislave by to makléri klasifikovali ako garsónku.',
+            'Po kabíne je rozhádzaných asi 180 litrov priehradiek, poličiek a schránok. O dva týždne neviete, kde máte okuliare, možno ani čivavu.'],
+         ('13', 'Kufor Peugeotu e-Rifter so sklopenými sedadlami'), 'fl'),
+        ('veta', 'A moja obľúbená drobnosť: tento elektromobil štartujete <b>kľúčikom.</b>', ('10', 'Kľúčik v zapaľovaní Peugeotu e-Rifter'),
+         'Obyčajným, v zapaľovaní. V elektrickom aute z roku 2025 mi to vyčarilo úsmev. Má to svoju logiku, keďže rovnaký model je dostupný aj v spaľovacích verziách.'),
+        ('text', 'Za volantom', [
+            'Volant je „pežoťácky“ malý, riadenie ľahké a na to, aká je to skriňa, sa v meste otáča veľmi ochotne. Sedíte vysoko, cez obrovské okno vidíte všetko. Elektromotor ťahá hneď a potichu.',
+            'Má tri režimy a v každom iný výkon. V úspornom okolo 80 koní, plných 136 dostanete až v najsilnejšom. Na bežný deň stačí ten stredný. Ak prechádzate zo spaľováku, aj bežný režim sa vám bude zdať ako výkonný športiak. Elektrické kone sa pocitovo počítajú trochu inak.',
+            'V zákrutách sa auto nakláňa. Dá sa to brať ako chyba, alebo ako rada. Mne po dvoch dňoch došlo, že s ním jazdím slušnejšie, za čo mi manželka poďakovala.'],
+         ('09', 'Volant a palubná doska Peugeotu e-Rifter'), ''),
+        ('text', 'Koľko naozaj prejde', [
+            'Výrobca sľubuje 320 km. V meste a v miernom počasí to nie je rozprávka, na diaľnici áno. Databáza EV Database odhaduje takéto dojazdy:',
+            [['', 'Mierne počasie', 'Mráz −10 °C'], ['Mesto', '345 km', '240 km'], ['Diaľnica (110 km/h)', '200 km', '160 km'], ['Kombinovane', '260 km', '195 km']],
+            'Na rýchlonabíjačke sa z 10 na 80 % dostane asi za pol hodiny, k dispozícii je 100 kW DC nabíjanie. Doma či v práci na wallboxe rýchlosť riešiť nemusíte. Batéria je typu LFP, môžete ju pokojne nabíjať doplna, dokonca sa to odporúča.'],
+         ('17', 'Nabíjacia zásuvka Peugeotu e-Rifter'), 'fl'),
+        ('bodyfoto', 'Drobnosti, ktoré mu odpustíte', [
+            ('Vietor na diaľnici', 'Tvar škatule má svoju cenu, hlučnosť aj spotreba pri 130 rastú. Ak jazdíte okolo 110 km/h, výrazne vás to neobmedzí.'),
+            ('Tvrdé plasty', 'Na pohladenie nie sú. Na utretie po deťoch áno.'),
+            ('Piate dvere sú obrovské', 'Pri stene si nechajte miesto.'),
+            ('Prívesu sa veľmi nepoteší', 'Utiahne 750 kg.'),
+            ('Malý volant nízko pred vami', 'Niekomu môže zakrývať prístroje, treba si naň chvíľu zvykať. Všetky ostatné volanty vám potom budú pripomínať autobus.')],
+         ('14', 'Otvorené piate dvere Peugeotu e-Rifter'), ''),
+    ],
+    zaver=dict(nadpis='Náš e-Rifter', foto=('01', 'Peugeot e-Rifter Allure z ponuky Studio09'),
+               text=['Po servisnej prehliadke v autorizovanom servise (prehliadky sú inak veľmi lacné). Batériu sme nechali zmerať, certifikát AVILOO hovorí 98,3 %. Na samotnú batériu dáva výrobca záruku 8 rokov alebo 160 000 km. Stojí 26 900 € s DPH, bez DPH 21 870 €, s možnosťou odpočtu. Stále je v platnej továrenskej záruke (do 6/2027).'],
+               verdikt='Kupujte ho, ak máte deti, psa, živnosť alebo všetko naraz a jazdíte do 100 až 250 kilometrov denne (čo nie je málo). Nekupujte ho, ak každý týždeň brázdite diaľnicu do Košíc. V tom prípade máme pre vás v ponuke niečo iné.'),
+    otazky=[('Koľko prejde e-Rifter v zime?', 'Pri mínus desiatich rátajte s asi 240 km v meste.'),
+            ('Je e-Rifter to isté ako ë-Berlingo alebo Combo-e?', 'Technicky sú to súrodenci. Líšia sa vzhľadom, výbavou a cenou, batériu a motor majú rovnaké.'),
+            ('Hodí sa pre živnostníka?', 'Áno. Cez deň vozí náradie, poobede deti. Pri kúpe na firmu si navyše viete uplatniť odpočet DPH. V akej výške, to závisí od používania.')],
+    clanky=[('kolko-stoji-jazda-na-elektrinu', 'Koľko stojí jazda na elektrinu'), ('odpocet-dph-pri-kupe-auta', 'Odpočet DPH pri kúpe auta')],
+    fotky=['01', '03', '07', '09', '10', '13', '14', '17'],
+)
+
+V220D = dict(
+    adresa='mercedes-v220d', slug='mercedes-v220d', dalsi='peugeot-e-rifter', auto='Mercedes V 220 d', kod='', celynazov='Mercedes-Benz V 220 d (W447)',
+    smer='vlavo', podtitul='chata pre siedmich', mesiac='november 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    titulok='Mercedes V 220 d (W447): skúsenosti, spotreba a test',
+    popis='Skúsenosti so sedemmiestnym Mercedesom V 220 d: skutočná spotreba, ako jazdí, koľko miesta má pre rodinu a či sa báť nájazdu 179 000 km.',
+    hlavna=('02', 'Mercedes V 220 d Edition lang v sivej metalíze'), karta='01',
+    uvod=['Sú rodiny, ktoré sa do auta zmestia. A potom sú rodiny, ktoré berú aj babku, psa a tri bicykle. Pre tie druhé vymyslel Mercedes „véčko“.',
+          'Toto je dlhá, sedemmiestna V 220 d Edition zo septembra 2020, po modernizácii, so 163 koňmi a deväťstupňovým automatom. Pri nej vás začne baviť vozenie vzduchu.'],
+    telo=[
+        ('text', 'Prvý dojem', [
+            'Zvonka auto, ktoré nebudí pozornosť. Potom odsuniete bočné dvere a zistíte, že ste si kúpili menší byt na kolesách. Sedadlá stoja v koľajniciach, dajú sa posúvať aj vybrať. Medzi nimi sa vyklopí stolík, na ktorom rozložíte karty aj večeru.',
+            'Vzadu majú cestujúci vlastné ovládanie klímy na strope. Tým sa skončila najstaršia rodinná hádka na svete.',
+            'A vpredu? Sedíte ako kapitán a pozeráte sa ostatným na strechu. Displej, navigácia, CarPlay, všetko ako v osobnom Mercedese.'],
+         ('16', 'Sedadlá v koľajniciach v Mercedese V 220 d'), 'fl'),
+        ('veta', 'Čakal som dodávku, dostal som <b>prerastený osobák.</b>', ('04', 'Mercedes V 220 d zozadu')),
+        ('text', 'Za volantom', [
+            'Véčko sa vedie ľahko, automat radí bez vynucovania pozornosti a na diaľnici sa dá normálne rozprávať aj s tými vzadu.',
+            '163 koní znie na taký dom skromne, 380 Nm krútiaceho momentu je už slušná hodnota. Pretekať nebudete, no predbehnúť kamión zvládnete bez tlačenia očami.',
+            'Prekvapila ma obratnosť. Auto má vyše päť metrov a pritom sa otočí na necelých dvanástich. Na bežnom sídlisku som necúval častejšie než s dlhším kombíkom.'],
+         ('12', 'Palubná doska Mercedesu V 220 d'), ''),
+        ('bodyfoto', 'Drobnosti, ktoré mu odpustíte', [
+            ('Sedadlá sú ťažké', 'Jedno samostatné má 37 kíl. Vybrať sa dajú, ale nie je to aktivita na každé ráno.'),
+            ('Občas niečo zavrzne', 'Veľké dvere, dlhý rázvor a veľa koľajníc urobia svoje.'),
+            ('Garáž si odmerajte vopred', 'Dĺžka je 5,14 metra. Po zaparkovaní a zavretí brány sa nedostanem k vínu. Smutné.'),
+            ('Športové rezanie zákrut nie', 'Je vysoké a dáva to najavo.')],
+         ('19', 'Batožinový priestor Mercedesu V 220 d za tretím radom sedadiel'), 'fl'),
+        ('text', '179 000 km: veľa, alebo málo?', [
+            'Pri benzínovom mestskom aute by som váhal. Tu nie. Rovnaký rad motorov, vnútri Mercedesu označený OM 654, majú aj taxíky. Nemecký magazín auto motor und sport písal o E-čku s týmto motorom, ktoré najazdilo 820 000 km. Internetom kolovali aj príbehy od firmy z východu Slovenska, ktorej véčka už majú na displeji 2 milióny kilometrov a na vrakovisko sa nechystajú.',
+            'Pri každom véčku z rokov 2019 až 2021 si dajte podľa VIN overiť zvolávacie akcie. Týkali sa chladenia, palivového vedenia, kabeláže a pri malej časti áut aj motora.'],
+         ('21', 'Prístrojovka Mercedesu V 220 d'), ''),
+    ],
+    zaver=dict(nadpis='Naše véčko', foto=('10', 'Mercedes V 220 d Edition lang z ponuky Studio09'),
+               text=['Nehavarované, dva kľúče, servisná história, nebolo využívané ako taxi. K tomu odnímateľné ťažné, adaptívny tempomat a cúvacia kamera. Stojí 33 900 €. Bez zmeškaných zvolávačiek. Drobné stopy používania na ňom nájdete, na svoj nájazd je však mimoriadne zachovalé. V tomto prípade nie je možný odpočet DPH, keďže je od súkromnej osoby. Kompenzujeme to však výnimočnou cenou, ktorá sa na slovenskom trhu blíži sumám po odpočte.'],
+               verdikt='Kupujte ho, ak vás je viac ako päť, vozíte klientov alebo beriete na dovolenku aj to, čo tam nikdy nepoužijete. Nekupujte ho, ak jazdíte väčšinou sami. Bude vám v ňom smutno.'),
+    otazky=[('Koľko spotrebuje Mercedes V 220 d?', 'Rátajte s ôsmimi litrami. Silnejšiemu V 300 d nameral ADAC 8,2 litra v priemere, 7 mimo mesta a 10 na diaľnici. Moja priemerka sa pohybovala okolo 7,4 litra. Cestou z Hamburgu som sa pokojným tempom (na diaľnici okolo 125 km/h) dostal pod 7 litrov.'),
+            ('Zmestí sa sedem ľudí aj s batožinou?', 'Áno, a v tom je čaro véčka. Aj za tretím radom zostáva kufor s objemom okolo 1 000 litrov.'),
+            ('Stačí 163 koní?', 'Na rodinu a diaľnicu áno. Ak pravidelne ťaháte ťažký príves alebo jazdíte plne naložení cez hory, porozmýšľajte nad silnejšou verziou. Za tú si však priplatíte.')],
+    clanky=[('kupa-auta-od-predajcu-alebo-sukromnej-osoby', 'Auto zo zahraničia: od predajcu, alebo od súkromníka?'), ('leasing-dovezeneho-auta', 'Leasing dovezeného auta')],
+    fotky=['01', '02', '04', '10', '12', '16', '19', '21'],
+)
+
+# Poradie: prvé dva sú na titulke veľké a v Poradni, ostatné na titulke v riadkoch. MINI naschvál posledné (Lubo 23. 12.: už má záujemcov).
+TESTY = [V220D, RIFTER, E220D, MINI]

@@ -23,13 +23,14 @@ LUBO = {"@type": "Person", "name": "Ľubomír Vnuk", "url": WEB + "/#o-projekte"
 def nz(t):
     """nezalomiteľné medzery: jednopísmenové predložky, čísla s jednotkou, názvy modelov"""
     t = re.sub(r'(?<![\w&;])([aikosuvzAIKOSUVZ]) (?=\S)', '\\1\u00a0', t)
-    t = re.sub(r'(?<=\d) (?=(km|kg|metr|litr|l\b|koňmi|koní|€|%|kilomet|tis|\d{3}\b))', '\u00a0', t)
+    t = re.sub(r'(?<=\d) (?=(km|kg|metr|litr|l\b|koňmi|koní|€|%|kilomet|tis|mili|Nm|kWh|kW|\d{3}\b))', '\u00a0', t)
     t = re.sub(r'\bE 220 d\b', 'E\u00a0220\u00a0d', t)
-    return t.replace('\u00a0', '&nbsp;')
+    t = re.sub(r'\b([eEë])-(?=\w)', '\\1-\u2060', t)      # e-Rifter, E-čko sa nezalomí
+    return t.replace('\u00a0', '&nbsp;').replace('\u2060', '&#8288;')
 
 
 def holy(t):
-    return html.unescape(re.sub(r'<[^>]+>', '', t)).replace('\u00a0', ' ')
+    return html.unescape(re.sub(r'<[^>]+>', '', t)).replace('\u00a0', ' ').replace('\u2060', '')
 
 
 def kostra():
@@ -66,7 +67,7 @@ def hlava(title, desc, url, img, w, h, ld, typ='article'):
 <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/spolocne.css">
 <link rel="stylesheet" href="/poradna/poradna.css?v=3">
-<link rel="stylesheet" href="/testy/testy.css?v=1">
+<link rel="stylesheet" href="/testy/testy.css?v=2">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
 <script src="/meranie.js" defer></script>
 </head><body class="ts">
@@ -79,6 +80,11 @@ def omrvinky(*p):
 
 
 def p(t):
+    if isinstance(t, list):        # tabuľka: prvý riadok je hlavička
+        hl, *riadky = t
+        return ('<table class="tb"><thead><tr>' + ''.join(f'<th>{nz(x)}</th>' for x in hl) + '</tr></thead><tbody>'
+                + ''.join('<tr>' + ''.join(f'<t{"h" if i == 0 else "d"}>{nz(x)}</t{"h" if i == 0 else "d"}>' for i, x in enumerate(r)) + '</tr>' for r in riadky)
+                + '</tbody></table>')
     return f'<p class="p">{nz(t)}</p>'
 
 
@@ -96,8 +102,9 @@ def blok(t, b):
         _, h, ods, f, strana = b
         nad = f'<h2>{nz(h)}</h2>' if h else ''
         return (f'<div class="rw {strana}"><div class="im">{img(t, *f)}</div><div>{nad}{"".join(p(x) for x in ods)}</div></div>')
-    if k == 'veta':      # ('veta', text, (fotka, alt))
-        return f'</div><section class="vt">{img(t, *b[2])}<blockquote><span>{nz(b[1])}</span></blockquote></section><div class="tw">'
+    if k == 'veta':      # ('veta', text, (fotka, alt), nepovinný dovetok menším písmom)
+        dov = f'<p>{nz(b[3])}</p>' if len(b) > 3 else ''
+        return f'</div><section class="vt">{img(t, *b[2])}<blockquote><span>{nz(b[1])}</span>{dov}</blockquote></section><div class="tw">'
     if k == 'body':      # ('body', nadpis, úvod, [(tučné, text)], dovetok)
         _, h, uvod, pol, dov = b
         return (f'<div class="zz"><h2>{nz(h)}</h2>{p(uvod) if uvod else ""}{zoznam(pol)}'
@@ -176,10 +183,12 @@ def titulka(testy):
     d = sorted(testy[:2], key=lambda t: t['smer'] == 'vpravo')   # auto otočené doľava ide vľavo
     pol = ''.join(f'<a class="tz-k" href="/testy/{t["adresa"]}/"><span class="tz-ph"><img src="/testy/{t["adresa"]}/{t["karta"]}.jpg" alt="" loading="lazy" width="1440" height="1080"></span>'
                   f'<span class="tz-t"><b>{nz(t["auto"])}</b><span>{nz(t["podtitul"])}</span><i>Čítať test {ARW}</i></span></a>' for t in d)
+    zvysok = ''.join(f'<li><a href="/testy/{t["adresa"]}/"><b>{nz(t["auto"])}</b><span>{nz(t["podtitul"])}</span>{ARW}</a></li>' for t in testy[2:])
+    zvysok = f'<div class="inner"><ul class="tz-r">{zvysok}</ul></div>' if zvysok else ''
     return (f'<!-- TESTY:START -->\n<section data-hdr="dark" id="testy" class="t-ink2"><div class="inner reveal">\n'
             f' <div class="shd"><h3>Testujeme autá z{"&nbsp;"}ponuky</h3><span class="rule"></span><a class="pz-all" href="/testy/">Všetky testy {ARW}</a></div>\n'
             f' <p class="tz-p">{nz("Skôr než auto predáme, pár dní s ním jazdíme. Čo sa nám páčilo a čo mu vyčítame, si môžete prečítať.")}</p>\n</div>\n'
-            f'<div class="tz">{pol}</div></section>\n<!-- TESTY:END -->')
+            f'<div class="tz">{pol}</div>{zvysok}</section>\n<!-- TESTY:END -->')
 
 
 def poradna(testy):
@@ -200,7 +209,7 @@ def main():
     auta = {a.get('slug'): a for a in nacitaj_auta() if a.get('slug')}
     hd, ft = kostra()
     for t in TESTY:
-        ine = [x for x in TESTY if x is not t]
+        ine = [x for x in TESTY if x['adresa'] == t['dalsi']]
         d = os.path.join(KOREN, 'testy', t['adresa']); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(stranka(t, auta.get(t['slug']), ine, hd, ft))
     open(os.path.join(KOREN, 'testy', 'index.html'), 'w', encoding='utf-8').write(zoznam_testov(TESTY, hd, ft))

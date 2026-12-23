@@ -1282,6 +1282,12 @@ header.dark .hlink:hover{color:var(--tyr)}
 .tz-t>span{display:block;font-family:Archivo;font-weight:700;font-size:clamp(17px,1.5vw,21px);line-height:1.25;letter-spacing:-.016em;color:var(--tyr);margin-top:10px}
 .tz-t i{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-style:normal;font-family:Archivo;font-weight:800;font-size:13px;letter-spacing:.11em;text-transform:uppercase;border-bottom:2px solid var(--tyr);padding-bottom:6px}
 .tz-k:hover i .arw{transform:translateX(4px)}
+#testy .tz-r{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;padding-bottom:64px}
+.tz-r a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:19px 0 20px;border-top:1px solid rgba(237,241,248,.16);text-decoration:none;color:var(--l1)}
+.tz-r b{font-family:Archivo;font-weight:800;font-size:18px;line-height:1.15;letter-spacing:-.018em}
+.tz-r span{grid-column:1;font-family:Inter;font-size:15px;line-height:1.45;color:var(--gr3)}
+.tz-r .arw{grid-column:2;grid-row:1 / span 2;color:var(--tyr)}
+.tz-r a:hover b{color:var(--tyr)}
 @media(max-width:760px){
  #testy{padding:48px 0 0}
  #testy>.inner{padding:0 18px}
@@ -1289,6 +1295,7 @@ header.dark .hlink:hover{color:var(--tyr)}
  .tz{display:block;margin-top:28px}
  .tz-k:first-child .tz-ph,.tz-k:last-child .tz-ph{height:auto;aspect-ratio:4/3;margin:0;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
  .tz-t{padding:16px 18px 44px}
+ #testy .tz-r{grid-template-columns:1fr;padding-bottom:44px}
 }
 </style><script src="/meranie.js" defer></script>
 </head><body>
@@ -1364,7 +1371,7 @@ header.dark .hlink:hover{color:var(--tyr)}
  <div class="shd"><h3>Testujeme autá z&nbsp;ponuky</h3><span class="rule"></span><a class="pz-all" href="/testy/">Všetky testy <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
  <p class="tz-p">Skôr než auto predáme, pár dní s&nbsp;ním jazdíme. Čo sa nám páčilo a&nbsp;čo mu vyčítame, si môžete prečítať.</p>
 </div>
-<div class="tz"><a class="tz-k" href="/testy/mercedes-e220d/"><span class="tz-ph"><img src="/testy/mercedes-e220d/01.jpg" alt="" loading="lazy" width="1440" height="1080"></span><span class="tz-t"><b>Mercedes E&nbsp;220&nbsp;d</b><span>auto, v&nbsp;ktorom sa prestanete ponáhľať</span><i>Čítať test <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a><a class="tz-k" href="/testy/mini-cooper/"><span class="tz-ph"><img src="/testy/mini-cooper/01.jpg" alt="" loading="lazy" width="1440" height="1080"></span><span class="tz-t"><b>MINI Cooper Blackfriars</b><span>besný drobec, z&nbsp;ktorého nechcete vystúpiť</span><i>Čítať test <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a></div></section>
+<div class="tz"><a class="tz-k" href="/testy/mercedes-v220d/"><span class="tz-ph"><img src="/testy/mercedes-v220d/01.jpg" alt="" loading="lazy" width="1440" height="1080"></span><span class="tz-t"><b>Mercedes V&nbsp;220 d</b><span>chata pre siedmich</span><i>Čítať test <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a><a class="tz-k" href="/testy/peugeot-e-rifter/"><span class="tz-ph"><img src="/testy/peugeot-e-rifter/03.jpg" alt="" loading="lazy" width="1440" height="1080"></span><span class="tz-t"><b>Peugeot e-&#8288;Rifter</b><span>krabica, ktorá šetrí peniaze</span><i>Čítať test <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a></div><div class="inner"><ul class="tz-r"><li><a href="/testy/mercedes-e220d/"><b>Mercedes E&nbsp;220&nbsp;d</b><span>auto, v&nbsp;ktorom sa prestanete ponáhľať</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="/testy/mini-cooper/"><b>MINI Cooper Blackfriars</b><span>besný drobec, z&nbsp;ktorého nechcete vystúpiť</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul></div></section>
 <!-- TESTY:END -->
 <section data-hdr="light" id="sluzby" class="t-light"><div class="inner reveal">
  <div class="shd"><h3>S čím vám<br>pomôžeme</h3><span class="rule"></span></div>
@@ -1840,7 +1847,7 @@ const CARS=[
   tags:["1. majiteľ","Odpočet DPH"],bl:"#211722",gl:"#4C2E42"},
 
  {id:"v220d",make:"Mercedes-Benz",model:"V 220 d Edition lang",year:2020,price:33900,avail:"skladom",
-  slug:"mercedes-v220d",
+  slug:"mercedes-v220d",test:"mercedes-v220d",
   det:{rok:"9/2020",viac:[["Výkon","120 kW"],["Prevodovka","9-stupňový automat"],["Pohon","Zadný"],["Farba","Sivá metalíza"]],
    vybava:"Model po facelifte s modernizovaným motorom a 9-stupňovým automatom. 7 miest, rozkladací stolík pre pasažierov, odnímateľný stolík v batožinovom priestore, odnímateľné ťažné zariadenie, nezávislé kúrenie, navigácia, Apple CarPlay a Android Auto, adaptívny tempomat, parkovacia kamera, parkovacie senzory vpredu aj vzadu, vyhrievané predné sedadlá. V záruke Junge Sterne do mája 2027, kompletná servisná história, nehavarované, 2 kľúče."},
   drive:"diesel",driveLabel:"Diesel",img:"images-web/v220d_2020_sk.jpg",
@@ -1858,7 +1865,7 @@ const CARS=[
   tags:["1. majiteľ"],bl:"#1C1F24",gl:"#3D444E"},
 
  {id:"rifter1",make:"Peugeot",model:"e-Rifter Allure 50 kWh",year:2025,price:26900,avail:"skladom",
-  slug:"peugeot-e-rifter",was:28900,
+  slug:"peugeot-e-rifter",test:"peugeot-e-rifter",was:28900,
   det:{rok:"6/2025",viac:[["Výkon","100 kW"],["Farba","Modrošedá metalíza"]],
    vybava:"10-palcový infotainment, bezdrôtový Apple CarPlay a Android Auto, digitálny prístrojový panel, tempomat, zadné parkovacie senzory, posuvné bočné dvere. Auto je stále v záruke, čerstvo po servisnej prehliadke v autorizovanom servise, certifikát stavu batérie AVILOO 98,3 %."},
   drive:"ev",driveLabel:"Elektro",img:"images-web/rifter1.jpg",
