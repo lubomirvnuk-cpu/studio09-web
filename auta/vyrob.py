@@ -6,6 +6,7 @@ Spustenie:  python3 auta/vyrob.py
 Nová fotka/poradie: python3 auta/vyrob.py --fotky <slug> <zložka s originálmi> <IMG_1,IMG_2,...>
 """
 import json, os, re, subprocess, sys, html
+sys.dont_write_bytecode = True
 from urllib.parse import quote
 
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,6 +73,19 @@ def og_obrazok(slug, posun=0.7):
     return hashlib.md5(open(p, 'rb').read()).hexdigest()[:8]
 
 
+def odkaz_na_test(c, trieda):
+    """Výrazný odkaz na náš test auta – ak má auto v zozname CARS pole test:"adresa" (texty: testy/texty.py)"""
+    if not c.get('test'):
+        return ''
+    sys.path.insert(0, os.path.join(KOREN, 'testy'))
+    from texty import TESTY
+    t = next(x for x in TESTY if x['adresa'] == c['test'])
+    veta = re.sub(r'(?<![\w])([aikosuvz]) ', '\\1&nbsp;', html.escape(t['podtitul']))
+    return (f'<a class="au-test {trieda}" href="../../testy/{t["adresa"]}/"><b>Test a skúsenosti: {html.escape(t["auto"])}</b>'
+            f'<strong>{veta[0].upper() + veta[1:]}</strong><span class="go">Prečítať test '
+            '<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>')
+
+
 def stranka(c, vsetky, sablona):
     e = html.escape
     det = c.get('det', {})
@@ -120,7 +134,8 @@ def stranka(c, vsetky, sablona):
          'MAKE': e(c['make']), 'MODEL': e(c['model']), 'TAGS': tags_html, 'SPECS': specs_html, 'PRICE': price,
          'WAURL': wa, 'QR': qr_svg(wa), 'AVAIL': AVAIL[c['avail']], 'DRIVE': e(c['driveLabel']),
          'VYBAVA': vyb_html, 'DALSIE': dal_html, 'MAIN': f'<img src="foto/01.jpg" alt="{e(meno)}">',
-         'TH': th, 'GRID': grid, 'N': str(N)}
+         'TH': th, 'GRID': grid, 'N': str(N),
+         'TESTM': odkaz_na_test(c, 'm'), 'TESTD': odkaz_na_test(c, 'd')}
     out = sablona
     for k_, v in r.items():
         out = out.replace('{{' + k_ + '}}', v)

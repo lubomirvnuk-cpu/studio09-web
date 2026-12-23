@@ -245,3 +245,7 @@ body.ix{background:var(--l1);color:var(--ink);--gr2:#4E5B74}
 .auto dd{font-family:Archivo;font-weight:800;font-size:15px;color:var(--l1);margin-top:3px;white-space:nowrap}
 .auto .btn{padding:0 18px;flex:1 1 auto}
 @media(max-width:600px){.cta.auto{grid-template-columns:minmax(0,1fr)}.auto-ph img{height:auto;min-height:0;aspect-ratio:16/10}.auto-t{padding:20px 18px 24px}.auto dl{gap:0 12px}}
+
+/* testy áut v Poradni */
+.tst-v{margin-top:34px}
+.tst-v a{display:inline-flex;align-items:center;gap:9px;font-family:Archivo;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tyr3);text-decoration:none}

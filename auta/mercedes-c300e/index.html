@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../spolocne.css">
-<link rel="stylesheet" href="../../poradna/poradna.css">
+<link rel="stylesheet" href="../../poradna/poradna.css?v=3">
 <style>
 /* ══ DETAIL AUTA ══ */
 .au{position:relative;padding:118px 0 70px;overflow:hidden}
@@ -88,6 +88,14 @@
 .au-th button:hover img,.au-th button.on img{opacity:1}
 .au-th button.on{outline-color:var(--ink)}
 .au-th .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(13,18,32,.72);color:var(--l1);font-weight:800;font-size:16px}
+/* odkaz na náš test auta */
+.au-test{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:center;margin-top:22px;padding:24px 28px 26px;background:var(--l1);color:var(--ink);text-decoration:none;transition:background-color .22s}
+.au-test:hover{background:#fff}
+.au-test b{font-weight:700;font-size:13px;letter-spacing:.01em;color:var(--tyr3)}
+.au-test strong{grid-column:1;font-weight:900;font-size:27px;line-height:1.02;letter-spacing:-.03em;text-transform:uppercase}
+.au-test .go{grid-column:2;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;background:var(--ink);color:var(--l1);font-weight:800;font-size:13px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
+.au-test:hover .go{background:var(--tyr3);color:#fff}
+.au-test.m{display:none}
 /* pod úvodom */
 .au2{max-width:1380px;margin:0 auto;padding:64px 44px 30px}
 .au2>div:first-child{max-width:720px;margin-bottom:30px}
@@ -131,6 +139,10 @@
  .au-in{padding:0;gap:22px}.au-l{padding:0 18px;display:flex;flex-direction:column}
  .au-l h1{margin-top:0}.au-price{order:3;margin-top:22px}.au-specs{order:4;margin-top:24px}.au-fine{order:5}
  .au-back{display:none}
+ .au-test.d{display:none}
+ .au-test.m{display:grid;order:3;margin-top:14px;grid-template-columns:1fr;padding:18px 18px 18px;gap:5px}
+ .au-test strong{font-size:22px}
+ .au-test .go{grid-column:1;grid-row:auto;justify-content:center;margin-top:12px;height:48px}
  .au-main{aspect-ratio:auto;box-shadow:none}
  .au-main{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
  .au-main::-webkit-scrollbar{display:none}
@@ -174,7 +186,7 @@
   <div class="lock"><div class="wm">STUDIO<em>09</em></div><span class="tagline">Import. Electric.</span></div>
  </a>
  <!-- MENU:START -->
- <nav class="hnav" id="hnav" aria-label="Hlavné menu"><a href="../../" data-k="uvod" class="on">Ponuka</a><a href="../../#sluzby" data-k="sluzby">Služby</a><a href="../../nabijacie-stanice/" data-k="stanice">Nabíjacie stanice</a><a href="../../poradna/" data-k="poradna">Poradňa</a><a href="../../#nastroje" data-k="nastroje">Kalkulačka</a><a href="../../#kontakt" data-k="kontakt">Kontakt</a></nav>
+ <nav class="hnav" id="hnav" aria-label="Hlavné menu"><a href="../../" data-k="uvod" class="on">Ponuka</a><a href="../../testy/" data-k="testy">Testy</a><a href="../../#sluzby" data-k="sluzby">Služby</a><a href="../../nabijacie-stanice/" data-k="stanice">Nabíjacie stanice</a><a href="../../poradna/" data-k="poradna">Poradňa</a><a href="../../#nastroje" data-k="nastroje">Kalkulačka</a><a href="../../#kontakt" data-k="kontakt">Kontakt</a></nav>
  <!-- MENU:END -->
  <div class="hbtns">
   <a class="hb wa" href="https://wa.me/421908714517" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z"/></svg><em>WhatsApp</em></a>
@@ -195,6 +207,7 @@
     <strong>35 790 €</strong>
     <p>alebo <b>431 €</b> / mesiac<span>29 098 € bez DPH</span></p>
    </div>
+   
    <div class="au-cta">
     <a class="box wa" href="https://wa.me/421908714517?text=Dobr%C3%BD%20de%C5%88%2C%20m%C3%A1m%20z%C3%A1ujem%20o%20Mercedes-Benz%20C%20300%20e%20T%20Avantgarde%20%2835%20790%20%E2%82%AC%29." target="_blank" rel="noopener">
      <span class="h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>WhatsApp</span>
@@ -220,6 +233,7 @@
     <span class="au-cnt" id="cnt">1 / 26</span>
    </div>
    <div class="au-th" id="th"><button data-i="0" class="on"><img src="foto/m/01.jpg" alt="" loading="lazy"></button><button data-i="1"><img src="foto/m/02.jpg" alt="" loading="lazy"></button><button data-i="2"><img src="foto/m/03.jpg" alt="" loading="lazy"></button><button data-i="3"><img src="foto/m/04.jpg" alt="" loading="lazy"></button><button data-i="4"><img src="foto/m/05.jpg" alt="" loading="lazy"></button><button data-i="5"><img src="foto/m/06.jpg" alt="" loading="lazy"></button><button data-i="6"><img src="foto/m/07.jpg" alt="" loading="lazy"></button><button data-i="7"><img src="foto/m/08.jpg" alt="" loading="lazy"><span class="more">+19</span></button></div>
+   
   </div>
  </div>
 </section>
@@ -252,7 +266,7 @@
    <a class="ft-soc" href="https://www.facebook.com/studio09.sk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg>Facebook</a>
    <a class="ft-soc" href="https://www.instagram.com/studio09.sk/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
   </div>
-  <div class="ft-col"><h4>Web</h4><a href="../../">Ponuka áut</a><a href="../../#sluzby">Služby</a><a href="../../nabijacie-stanice/">Nabíjacie stanice</a><a href="../../poradna/">Poradňa</a><a href="../../#prirucka">Príručka</a></div>
+  <div class="ft-col"><h4>Web</h4><a href="../../">Ponuka áut</a><a href="../../testy/">Testy áut</a><a href="../../#sluzby">Služby</a><a href="../../nabijacie-stanice/">Nabíjacie stanice</a><a href="../../poradna/">Poradňa</a><a href="../../#prirucka">Príručka</a></div>
   <div class="ft-col"><h4>Kalkulačky</h4><a href="../../nastroje/vyber-elektromobilu">Výber elektromobilu</a><a href="../../nastroje/kalkulacka-dovozu-auta">Kalkulačka dovozu</a><a href="../../nastroje/naklady-elektromobil-vs-spalovak">Elektromobil verzus spaľovák</a></div>
  </div>
  <div class="ft-bot"><span>© Studio09 s. r. o.</span><span class="ft-pr"><a href="../../#ochrana-udajov">Ochrana osobných údajov</a><a href="../../#cookies">Cookies</a></span></div>

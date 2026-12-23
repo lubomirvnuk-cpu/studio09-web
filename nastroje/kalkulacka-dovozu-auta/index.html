@@ -1262,6 +1262,34 @@ header.dark .hlink:hover{color:var(--tyr)}
 .kk.dqkk{align-items:start;margin-top:26px}
 .dqkk .dq{margin-top:0}
 .dqkk .lines{align-self:start;margin-bottom:0}
+
+/* ══ TESTY ÁUT ══ */
+#testy{padding:76px 0 0}
+#testy>.inner{padding:0 30px;max-width:1240px}
+#testy .shd{margin-bottom:20px}
+#testy .pz-all{color:var(--tyr)}
+.tz-p{font-family:Inter;font-weight:400;font-size:17px;line-height:1.6;color:var(--gr3);max-width:36em}
+.tz{display:flex;margin-top:40px;background:var(--ink)}
+.tz-k{position:relative;flex:1 1 0;min-width:0;text-decoration:none;color:var(--l1);display:block}
+.tz-ph{display:block;height:clamp(300px,31vw,480px);overflow:hidden;background:#101828}
+.tz-k:first-child .tz-ph{margin-right:-4.5vw;clip-path:polygon(0 0,100% 0,calc(100% - 9vw + 8px) 100%,0 100%);position:relative;z-index:1}
+.tz-k:last-child .tz-ph{margin-left:-4.5vw;clip-path:polygon(9vw 0,100% 0,100% 100%,8px 100%)}
+.tz-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.tz-k:hover .tz-ph img{transform:scale(1.03)}
+.tz-t{display:block;padding:28px 30px 56px;max-width:620px}
+.tz-k:first-child .tz-t{margin-left:auto}
+.tz-t b{display:block;font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:clamp(22px,2.3vw,32px);line-height:.96;letter-spacing:-.032em}
+.tz-t>span{display:block;font-family:Archivo;font-weight:700;font-size:clamp(17px,1.5vw,21px);line-height:1.25;letter-spacing:-.016em;color:var(--tyr);margin-top:10px}
+.tz-t i{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-style:normal;font-family:Archivo;font-weight:800;font-size:13px;letter-spacing:.11em;text-transform:uppercase;border-bottom:2px solid var(--tyr);padding-bottom:6px}
+.tz-k:hover i .arw{transform:translateX(4px)}
+@media(max-width:760px){
+ #testy{padding:48px 0 0}
+ #testy>.inner{padding:0 18px}
+ .tz-p{font-size:15.5px}
+ .tz{display:block;margin-top:28px}
+ .tz-k:first-child .tz-ph,.tz-k:last-child .tz-ph{height:auto;aspect-ratio:4/3;margin:0;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+ .tz-t{padding:16px 18px 44px}
+}
 </style><script src="/meranie.js" defer></script>
 </head><body>
 
@@ -1289,7 +1317,7 @@ header.dark .hlink:hover{color:var(--tyr)}
   <div class="lock"><div class="wm">STUDIO<em>09</em></div><span class="tagline">Import. Electric.</span></div>
  </a>
  <!-- MENU:START -->
- <nav class="hnav" id="hnav" aria-label="Hlavné menu"><a href="/" data-nav="home" data-sec="uvod" data-k="uvod" class="on">Ponuka</a><a href="/#sluzby" data-nav="home" data-sec="sluzby" data-k="sluzby">Služby</a><a href="/nabijacie-stanice/" data-k="stanice">Nabíjacie stanice</a><a href="/poradna/" data-k="poradna">Poradňa</a><a href="/#nastroje" data-nav="home" data-sec="nastroje" data-k="nastroje">Kalkulačka</a><a href="/#kontakt" data-nav="home" data-sec="kontakt" data-k="kontakt">Kontakt</a></nav>
+ <nav class="hnav" id="hnav" aria-label="Hlavné menu"><a href="/" data-nav="home" data-sec="uvod" data-k="uvod" class="on">Ponuka</a><a href="/testy/" data-k="testy">Testy</a><a href="/#sluzby" data-nav="home" data-sec="sluzby" data-k="sluzby">Služby</a><a href="/nabijacie-stanice/" data-k="stanice">Nabíjacie stanice</a><a href="/poradna/" data-k="poradna">Poradňa</a><a href="/#nastroje" data-nav="home" data-sec="nastroje" data-k="nastroje">Kalkulačka</a><a href="/#kontakt" data-nav="home" data-sec="kontakt" data-k="kontakt">Kontakt</a></nav>
  <!-- MENU:END -->
  <div class="hbtns">
   <a class="hb wa" href="https://wa.me/421908714517" target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -1331,6 +1359,13 @@ header.dark .hlink:hover{color:var(--tyr)}
  </div>
 </div>
 
+<!-- TESTY:START -->
+<section data-hdr="dark" id="testy" class="t-ink2"><div class="inner reveal">
+ <div class="shd"><h3>Testujeme autá z&nbsp;ponuky</h3><span class="rule"></span><a class="pz-all" href="/testy/">Všetky testy <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+ <p class="tz-p">Skôr než auto predáme, pár dní s&nbsp;ním jazdíme. Čo sa nám páčilo a&nbsp;čo mu vyčítame, si môžete prečítať.</p>
+</div>
+<div class="tz"><a class="tz-k" href="/testy/mercedes-e220d/"><span class="tz-ph"><img src="/testy/mercedes-e220d/01.jpg" alt="" loading="lazy" width="1440" height="1080"></span><span class="tz-t"><b>Mercedes E&nbsp;220&nbsp;d</b><span>auto, v&nbsp;ktorom sa prestanete ponáhľať</span><i>Čítať test <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a><a class="tz-k" href="/testy/mini-cooper/"><span class="tz-ph"><img src="/testy/mini-cooper/01.jpg" alt="" loading="lazy" width="1440" height="1080"></span><span class="tz-t"><b>MINI Cooper Blackfriars</b><span>besný drobec, z&nbsp;ktorého nechcete vystúpiť</span><i>Čítať test <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a></div></section>
+<!-- TESTY:END -->
 <section data-hdr="light" id="sluzby" class="t-light"><div class="inner reveal">
  <div class="shd"><h3>S čím vám<br>pomôžeme</h3><span class="rule"></span></div>
  <div class="svc">
@@ -1702,7 +1737,7 @@ header.dark .hlink:hover{color:var(--tyr)}
    <a class="ft-soc" href="https://www.facebook.com/studio09.sk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg>Facebook</a>
    <a class="ft-soc" href="https://www.instagram.com/studio09.sk/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
   </div>
-  <div class="ft-col"><h4>Web</h4><a href="/" data-nav="home" data-sec="uvod">Ponuka áut</a><a href="/#sluzby" data-nav="home" data-sec="sluzby">Služby</a><a href="/nabijacie-stanice/">Nabíjacie stanice</a><a href="/#o-projekte" data-nav="home" data-sec="o-projekte">O projekte</a><a href="/poradna/">Poradňa</a><a href="/#prirucka" data-nav="home" data-sec="prirucka">Príručka</a></div>
+  <div class="ft-col"><h4>Web</h4><a href="/" data-nav="home" data-sec="uvod">Ponuka áut</a><a href="/testy/">Testy áut</a><a href="/#sluzby" data-nav="home" data-sec="sluzby">Služby</a><a href="/nabijacie-stanice/">Nabíjacie stanice</a><a href="/#o-projekte" data-nav="home" data-sec="o-projekte">O projekte</a><a href="/poradna/">Poradňa</a><a href="/#prirucka" data-nav="home" data-sec="prirucka">Príručka</a></div>
   <div class="ft-col"><h4>Kalkulačky</h4><a href="/nastroje/vyber-elektromobilu" data-nav="t0">Výber elektromobilu</a><a href="/nastroje/kalkulacka-dovozu-auta" data-nav="t1">Kalkulačka dovozu</a><a href="/nastroje/naklady-elektromobil-vs-spalovak" data-nav="t2">Elektromobil verzus spaľovák</a></div>
  </div>
  <div class="ft-bot"><span>© Studio09 s. r. o.</span><span class="ft-pr"><a href="/#ochrana-udajov" data-modal="gdpr">Ochrana osobných údajov</a><a href="/#cookies" data-modal="cookies">Cookies</a></span></div>
@@ -1766,7 +1801,7 @@ function splatka(cena,akoPct,mes,urok){
 /* ═════ GALÉRIA ═════ */
 const CARS=[
  {id:"e220d",make:"Mercedes-Benz",model:"E 220 d Avantgarde",year:2025,price:49900,avail:"skladom",
-  slug:"mercedes-e220d",was:51900,
+  slug:"mercedes-e220d",test:"mercedes-e220d",was:51900,
   det:{rok:"11/2025",viac:[["Výkon","145 kW"],["Prevodovka","9-stupňový automat"],["Pohon","Zadný"],["Farba","Čierna metalíza"]],
    vybava:"Otvárateľná panoramatická strecha, ambientné osvetlenie interiéru, vyhrievaný volant, virtual cockpit. Auto je v záruke, v cene je letná aj zimná sada pneumatík."},
   drive:"mild",driveLabel:"Mild hybrid 48 V",img:"images-web/e220d_2025_2.jpg",
@@ -1814,7 +1849,7 @@ const CARS=[
   tags:[],bl:"#1B1E22",gl:"#3C434B"},
 
  {id:"minicooper",make:"MINI",model:"Cooper Blackfriars",year:2018,price:13900,avail:"skladom",
-  slug:"mini-cooper",
+  slug:"mini-cooper",test:"mini-cooper",
   det:{rok:"3/2018",viac:[["Výkon","100 kW"],["Prevodovka","6-stupňový automat"],["Pohon","Predný"],["Farba","Svetlosivá metalíza"]],
    vybava:"Edícia Blackfriars s otvárateľnou panoramatickou strechou. LED svetlomety, navigácia, Bluetooth handsfree, dvojzónová automatická klimatizácia, vyhrievané predné sedadlá v kombinácii kože a látky, tempomat, zadné parkovacie senzory, dažďový a svetelný senzor. Nehavarované, v originálnom laku, po servise, nové pneumatiky, 2 kľúče, nová STK a EK do 11/2028."},
   drive:"benzin",driveLabel:"Benzín",img:"images-web/mini_cooper_2018_sk.jpg",
@@ -1915,7 +1950,7 @@ function drawCars(){
      '<div class="btx"><small>+ '+c.bonus.nazov.replace(' ',' <br>')+'</small><strong>zadarmo</strong></div></div>':'')+
     '</div>'+
    '<div class="cell cta"><div class="ctarow">'+
-    (c.slug?'<a href="'+ZAKLAD+'auta/'+c.slug+'/" class="more">Detail auta '+ARW+'</a>':
+    (c.slug?'<a href="'+ZAKLAD+'auta/'+c.slug+'/" class="more">Detail auta '+ARW+'</a>'+(c.test?'<a href="'+ZAKLAD+'testy/'+c.test+'/" class="more detail">Prečítať test</a>':''):
     '<a '+zaujem(c)+' class="more '+(c.avail==='rezervovane'||c.avail==='predane'?'alt':'')+'">'+a.cta+' '+ARW+'</a>'+
     (c.link?'<a href="'+c.link+'" class="more detail" target="_blank" rel="noopener">Detail auta'+
      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>':''))+
@@ -2732,7 +2767,7 @@ document.addEventListener('click',function(e){
  if(a){e.preventDefault();show(a.dataset.nav,a.dataset.sec);}
 });
 const SEC=['uvod','sluzby','poradna','nastroje','kontakt'];
-const hn=[...document.querySelectorAll('#hnav a')],HSEC=['uvod','sluzby','stanice','poradna','nastroje','kontakt'];
+const hn=[...document.querySelectorAll('#hnav a')],HSEC=['uvod','testy','sluzby','stanice','poradna','nastroje','kontakt'];
 function spy(){
  const y=scrollY,h=document.body.scrollHeight-innerHeight;
  document.getElementById('prog').style.width=(h>0?y/h*100:0)+'%';
@@ -2766,7 +2801,7 @@ else if(['ochrana-udajov','cookies'].includes(location.hash.slice(1))){
  try{history.replaceState(null,'',location.pathname||'/')}catch(e){}
  slideInd(tl[0]);spy();otvorModal(k);
 }
-else if(['sluzby','poradna','nastroje','kontakt','predane','prirucka','stanice'].includes(location.hash.slice(1))){
+else if(['testy','sluzby','poradna','nastroje','kontakt','predane','prirucka','stanice'].includes(location.hash.slice(1))){
  /* odkaz z poradne na konkrétnu sekciu, napr. /#kontakt */
  show('home',location.hash.slice(1),false);
 }
