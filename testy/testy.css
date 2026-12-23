@@ -17,6 +17,9 @@ body.ts{background:var(--l1);color:var(--ink)}
 .th h1 em{display:block;font-style:normal;font-size:.5em;line-height:1.08;letter-spacing:-.022em;color:var(--tyr);margin-top:18px;max-width:14em}
 .th-m{font-family:Inter;font-size:15px;line-height:1.5;color:var(--gr3);margin-top:26px}
 
+.ts .ml{text-transform:none}   /* i4: malé i ostane malé aj v nadpise veľkými písmenami */
+.ts .vt .nl{display:inline}
+
 /* text */
 .ts .p{font-family:Inter;font-weight:400;font-size:17px;line-height:1.72;color:#2B364D}
 .ts .p+.p{margin-top:16px}

@@ -23,10 +23,10 @@ LUBO = {"@type": "Person", "name": "Ľubomír Vnuk", "url": WEB + "/#o-projekte"
 def nz(t):
     """nezalomiteľné medzery: jednopísmenové predložky, čísla s jednotkou, názvy modelov"""
     t = re.sub(r'(?<![\w&;])([aikosuvzAIKOSUVZ]) (?=\S)', '\\1\u00a0', t)
-    t = re.sub(r'(?<=\d) (?=(km|kg|metr|litr|l\b|koňmi|koní|€|%|kilomet|tis|mili|Nm|kWh|kW|\d{3}\b))', '\u00a0', t)
+    t = re.sub(r'(?<=\d) (?=(km|kg|metr|litr|l\b|koňmi|koní|€|%|kilomet|tis|mili|sekund|tony|min|Nm|kWh|kW|\d{3}\b))', '\u00a0', t)
     t = re.sub(r'\b([CEV])[ \u00a0](220|300)[ \u00a0]([de])\b', '\\1\u00a0\\2\u00a0\\3', t)
-    t = re.sub(r'(?<![\w/-])([eEë]-\w+|Mercedes-Benz)', r'<nobr>\1</nobr>', t)      # e-Rifter, E-čko sa nezalomí
-    t = t.replace('3.0 TDI', '3.0\u00a0TDI')
+    t = re.sub(r'(?<![\w/-])([eEëM]-\w+|\d+-tisíc|Mercedes-Benz)', r'<nobr>\1</nobr>', t)      # e-Rifter, E-čko sa nezalomí
+    t = t.replace('3.0 TDI', '3.0\u00a0TDI').replace('i4 M50', 'i4\u00a0M50').replace('Hans Zimmer', 'Hans\u00a0Zimmer')
     return t.replace('\u00a0', '&nbsp;')
 
 
@@ -68,7 +68,7 @@ def hlava(title, desc, url, img, w, h, ld, typ='article'):
 <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/spolocne.css">
 <link rel="stylesheet" href="/poradna/poradna.css?v=3">
-<link rel="stylesheet" href="/testy/testy.css?v=3">
+<link rel="stylesheet" href="/testy/testy.css?v=4">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
 <script src="/meranie.js" defer></script>
 </head><body class="ts">
@@ -119,7 +119,7 @@ def blok(t, b):
 
 def karta(t):
     return (f'<a class="tk{" r" if t["smer"] == "vpravo" else ""}" href="/testy/{t["adresa"]}/"><span class="ph"><img src="/testy/{t["adresa"]}/{t["karta"]}.jpg" alt="" loading="lazy" width="1440" height="1080"></span>'
-            f'<span class="tx"><span class="m">{nz(t["auto"])}</span><span class="n">{nz(t["podtitul"])}</span><span class="d">Test: {t["mesiac"]}</span><i>Čítať test {ARW}</i></span></a>')
+            f'<span class="tx"><span class="m">{nz(t["auto"])}</span><span class="n">{nz(t["podtitul"])}</span><span class="d">Test: {t["mesiac"]}{", auto je už predané" if t.get("predane") else ""}</span><i>Čítať test {ARW}</i></span></a>')
 
 
 def stranka(t, auto, ine, hd, ft):
@@ -181,7 +181,7 @@ def zoznam_testov(testy, hd, ft):
 
 
 def titulka(testy):
-    """nízky pásik všetkých testov; m.jpg = zmenšená fotka „pas“, autá na nej majú ísť doľava (skosená hrana potom nereže predok)"""
+    """nízky pásik testov áut z ponuky (predané sa neukazujú); m.jpg = zmenšená fotka „pas“, autá na nej majú ísť doľava (skosená hrana potom nereže predok)"""
     pol = ''.join(f'<li><a href="/testy/{t["adresa"]}/"><span class="ph"><img src="/testy/{t["adresa"]}/m.jpg" alt="" loading="lazy" width="560" height="420"{t.get("pas_styl", "")}></span>'
                   f'<b>{nz(t["auto"])}</b><span class="n">{nz(t["podtitul"])}</span></a></li>' for t in testy)
     return (f'<!-- TESTY:START -->\n<section data-hdr="dark" id="testy" class="t-ink2"><div class="inner reveal">\n'
@@ -207,12 +207,16 @@ def main():
     auta = {a.get('slug'): a for a in nacitaj_auta() if a.get('slug')}
     hd, ft = kostra()
     for t in TESTY:
+        a = auta.get(t['slug'])
+        t['predane'] = not (a and a['avail'] in ('skladom', 'pripravujeme', 'rezervovane'))
+    ponuka = [t for t in TESTY if not t['predane']]
+    for t in TESTY:
         ine = [x for x in TESTY if x['adresa'] == t['dalsi']]
         d = os.path.join(KOREN, 'testy', t['adresa']); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(stranka(t, auta.get(t['slug']), ine, hd, ft))
     open(os.path.join(KOREN, 'testy', 'index.html'), 'w', encoding='utf-8').write(zoznam_testov(TESTY, hd, ft))
-    vloz(os.path.join(KOREN, 'index.html'), titulka(TESTY))
-    vloz(os.path.join(KOREN, 'poradna', 'index.html'), poradna(TESTY))
+    vloz(os.path.join(KOREN, 'index.html'), titulka(ponuka))
+    vloz(os.path.join(KOREN, 'poradna', 'index.html'), poradna(ponuka))
     print('Hotové:', ', '.join(t['adresa'] for t in TESTY))
 
 

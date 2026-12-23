@@ -269,5 +269,62 @@ TOUAREG = dict(
     fotky=['01', '02', '03', '06', '08', '15', '16', '17'],
 )
 
+I4M50 = dict(
+    adresa='bmw-i4-m50', pas='11', slug='', dalsi='peugeot-e-rifter', auto='BMW <span class="ml">i4</span> M50', kod='', celynazov='BMW i4 M50 Gran Coupé (G26)',
+    smer='vlavo', podtitul='slušné auto s neslušným výkonom', mesiac='september 2026', zverejnene='2026-12-23', upravene='2026-12-23',
+    titulok='BMW i4 M50: skúsenosti, skutočný dojazd a test',
+    popis='Skúsenosti s BMW i4 M50: skutočná spotreba a dojazd v lete aj v mraze, ako jazdí na každý deň, čo mu odpustíte a na čo sa pozrieť pri kúpe jazdeného.',
+    hlavna=('01', 'BMW i4 M50 v modrej metalíze'), karta='11',
+    uvod=['Nenápadné kupé vám zmizne z dohľadu tak rýchlo, ako zmizlo z našej ponuky.',
+          'Toto je BMW i4 M50 z augusta 2023, s pohonom všetkých kolies a 544 koňmi. Na stovke je za 3,9 sekundy. Má pritom päť dverí, poriadny kufor a miesto pre rodinu, takže si ho doma ľahko obhájite.'],
+    telo=[
+        ('text', 'Prvý dojem', [
+            'Auto nevyzerá ako elektromobil a nijako na to neupozorňuje. Sedíte nízko, volant máte presne tam, kde ho chcete, a okolo vás je dobré, poctivé BMW. Koža, tlačidlá na volante, otočný ovládač medzi sedadlami.',
+            'Zakrivený displej pôsobí moderne aj po troch rokoch. CarPlay na ňom beží cez celú šírku a mapa je konečne taká veľká, že ju vidí aj spolujazdec.',
+            'Príjemne prekvapí kufor. Otvára sa aj so zadným oknom, má 470 litrov a po sklopení sedadiel 1 290. Do športového auta tak naložíte aj bicykel, kočík či menšiu skriňu.'],
+         ('07', 'Palubná doska BMW i4 M50 so zakriveným displejom'), 'fl'),
+        ('veta', 'S <span class="nl">i4</span> jazdíte bez zaváhania, bez hluku a <b>bez preraďovania.</b>', ('03', 'BMW i4 M50 zozadu')),
+        ('text', 'Za volantom', [
+            'V režime Sport Boost má na chvíľu k dispozícii celých 544 koní a 795 Nm. Spolujazdcovi to povedzte vopred, najmä ak má kávu alebo slabšie srdce. Bez srandy, s elektrickým M-kom som ako spolujazdec zažil „šupu“ do krku, nie je to nič príjemné.',
+            'Viac ma však prekvapilo, ako pokojne vie toto BMW jazdiť. V režime Comfort je to tiché a kultivované auto na každý deň. Vzadu má vzduchové pruženie, tlmiče sa prispôsobujú ceste a bratislavské výtlky prejde zrelšie, než by ste od auta s červenými strmeňmi čakali.',
+            'Váži takmer 2,3 tony a v zákrutách to tají veľmi dobre. Na mokrej ceste s tým ale treba počítať.',
+            'K jazde si môžete pustiť aj zvuk, ktorý pre BMW zložil Hans Zimmer. M-kové vrčanie je najvýraznejšie v športovom režime a vôbec nelezie na nervy. Asi prvé auto, v ktorom som túto funkciu nechal zapnutú.'],
+         ('09', 'Režim Sport Boost na displeji BMW i4 M50'), ''),
+        ('text', 'Koľko naozaj prejde', [
+            'Výrobca uvádza až 521 kilometrov. Nám aplikácia BMW za pár dní jazdenia ukázala priemer 19,8 kWh na 100 km, na 658 najazdených kilometroch. To vychádza asi na 380 km na jedno nabitie, pri normálnej jazde s občasným tikom v pravej nohe. Je to taká príjemná diagnóza.',
+            'Databáza EV Database odhaduje takéto dojazdy:',
+            [['', 'Mierne počasie', 'Mráz −10 °C'], ['Mesto', '635 km', '430 km'], ['Diaľnica (110 km/h)', '420 km', '325 km'], ['Kombinovane', '515 km', '375 km']],
+            'Pri vyšších rýchlostiach ide spotreba hore rýchlo. Majiteľ z Nórska hlási pri teplotách okolo nuly a priemere 140 km/h asi 25 kWh na 100 km, pri 160 už 30.',
+            'Na rýchlonabíjačke si auto vypýta až 205 kW a z 10 na 80 % je približne za 35 minút. Doma na 11 kW wallboxe ho nabijete za noc.'],
+         ('10', 'Označenie M50 na zadnej časti BMW i4'), 'fl vysoka'),
+        ('bodyfoto', 'Drobnosti, ktoré mu odpustíte', [
+            ('Chuť na pneumatiky', '544 koní a 2,3 tony musí niekto preniesť na cestu. Jeden majiteľ na anglickom fóre menil celú sadu po 13-tisíc kilometroch, iný má aj po 29-tisíc stále pôvodné. Rozdiel medzi týmito vodičmi asi tušíte.'),
+            ('Vzadu je tesnejšie', 'Strecha klesá, podlaha je kvôli batérii vyššie a uprostred prekáža tunel, ktorý zostal po spaľovacích súrodencoch. Deti nenamietajú, vysoký kamoš áno.'),
+            ('Klíma je v displeji', 'Teplotu máte stále na očiach, na otočné koliesko však budete s láskou spomínať.'),
+            ('Pod kapotou kufor nie je', 'Káble sa vozia vzadu pod podlahou.'),
+            ('Dojazd na diaľnici', 'Na dlhej ceste zastavíte skôr než susedia v aerodynamickejšej Tesle. Vy sa však budete viac usmievať.')],
+         ('05', 'Koleso BMW i4 M50 s červeným brzdovým strmeňom'), ''),
+        ('body', 'Na čo sa pozrieť pri kúpe', 'Všeobecne pri každom i4 M50:', [
+            ('Zvolávacie akcie podľa VIN', 'V rokoch 2023 až 2025 ich bolo viac: moduly batérie, nabíjacia jednotka (najmä autá vyrobené v lete 2022) a softvér pohonu. Oprava je zadarmo, ale pýtajte potvrdenie, že prebehla.'),
+            ('Certifikát batérie', 'Nezávislé meranie trvá pár minút. Na batériu dáva BMW záruku 8 rokov alebo 160 000 km.'),
+            ('Nabíjanie doma aj na rýchlonabíjačke', 'Vyskúšajte oboje. Keď odchádza nabíjacia jednotka, auto sa prestane nabíjať z wallboxu, kým rýchlonabíjačka môže ešte fungovať.'),
+            ('Dvierka nabíjania', 'Otvorte a zavrite ich niekoľkokrát. Zaseknutý zámok patrí medzi najčastejšie sťažnosti majiteľov.'),
+            ('Pneumatiky a disky', 'Vpredu a vzadu je iný rozmer, takže sa nedajú prehodiť medzi nápravami. Pozrite dezén aj na vnútornej strane a porovnajte rozmer s údajmi v technickom preukaze.'),
+            ('Predná náprava', 'Na nerovnostiach počúvajte, či neklope. Majitelia spomínajú horné uloženie tlmičov.'),
+            ('Či naozaj potrebujete M50', 'Slabšia verzia eDrive40 má rovnakú batériu a prejde s ňou ďalej.'),
+            ('Či nepotrebujete M60', 'BMW vyrobilo ešte výkonnejší variant. Je to poriadna zverina.')], ''),
+    ],
+    zaver=dict(nadpis='Naše <span class="ml">i4</span>', foto=('02', 'BMW i4 M50, ktoré predalo Studio09'),
+               text=['Prišlo z Nemecka po jednom majiteľovi, so 47 751 km, kompletným servisom v BMW a dvoma sadami kolies. Batériu mu zmerali testom AVILOO: 94,8 % po troch rokoch. Inzerát nevydržal ani celý deň, kým sa začali zbiehať záujemcovia. Novému majiteľovi sme pomohli aj s inštaláciou wallboxu.'],
+               verdikt='Kupujte ho, ak chcete jedno auto na všetko a občas si potrebujete pripomenúť, prečo vás autá bavia. Nekupujte ho, ak vás zaujíma hlavne dojazd. V tom prípade berte eDrive40 a ušetrite aj na pneumatikách.'),
+    otazky=[('Akú má BMW i4 M50 reálnu spotrebu?', 'My sme jazdili s priemerom 19,8 kWh na 100 km. Pri pokojnej jazde sa dá dostať k 17, na rýchlej diaľnici v zime počítajte s 25 a viac.'),
+            ('Koľko prejde BMW i4 M50 v zime?', 'Pri mínus desiatich približne 325 km na diaľnici rýchlosťou 110 km/h a 430 km v meste.'),
+            ('Ako rýchlo sa nabíja?', 'Najviac 205 kW na rýchlonabíjačke, z 10 na 80 % asi 35 minút. Doma zvládne 11 kW.'),
+            ('M50, alebo eDrive40?', 'eDrive40 má 340 koní, pohon zadných kolies a väčší dojazd. M50 má pohon všetkých kolies a výkon, ktorý vôbec nepotrebujete. No presne preto si ho ľudia kupujú.')],
+    clanky=[('wallbox-doma', 'Wallbox doma'), ('auto-na-objednavku', 'Auto na objednávku')],
+    fotky=['01', '02', '03', '05', '07', '09', '10', '11'],
+)
+
+# Už predané autá idú na koniec zoznamu; na titulke a v Poradni sa neukazujú, v /testy/ majú pri mesiaci „predané“.
 # Poradie: v tomto poradí sú na titulke aj v /testy/, prvé dva aj v Poradni. MINI naschvál posledné (Lubo 23. 12.: už má záujemcov).
-TESTY = [C300E, V220D, E220D, RIFTER, TOUAREG, MINI]
+TESTY = [C300E, V220D, E220D, RIFTER, TOUAREG, MINI, I4M50]

@@ -239,7 +239,7 @@ section{padding:88px 30px}
 .soldwrap{margin:22px -30px 0;padding:6px 0 8px;overflow:hidden;position:relative;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.soldtrack{display:flex;width:max-content;animation:soldrun 95s linear infinite}
+.soldtrack{display:flex;align-items:flex-start;width:max-content;animation:soldrun 95s linear infinite}
 .soldwrap:hover .soldtrack{animation-play-state:paused}
 @keyframes soldrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .soldwrap.pauza .soldtrack{animation-play-state:paused}
@@ -247,6 +247,10 @@ section{padding:88px 30px}
  border:0;padding:0;font:inherit;cursor:pointer;display:block;
  box-shadow:0 20px 38px -20px rgba(7,12,20,.6);transition:transform .3s cubic-bezier(.2,.8,.3,1)}
 .sc:hover{transform:translateY(-5px)}
+.scw{flex:none;width:300px;margin-right:18px}.scw .sc{width:100%;margin-right:0;display:block}.scw .sc:hover{transform:none}
+.sc-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:var(--ink);border-top:1px solid rgba(255,255,255,.16);color:var(--tyr);
+ font-family:Archivo;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.sc-t:hover{background:#fff;color:var(--ink)}
 .sc .ov{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:9px;
  background:rgba(13,18,32,.74);opacity:0;transition:opacity .26s ease}
 .sc:hover .ov,.sc:focus-visible .ov{opacity:1}
@@ -672,6 +676,8 @@ body.cookie-open .tabbar{opacity:0;pointer-events:none}
  .cell .avnote{max-width:none;margin-top:6px}
 
  .sc{width:212px;margin-right:12px}
+ .scw{width:212px;margin-right:12px}
+ .sc-t{padding:11px 13px;font-size:11px}
  .sc .nm{padding:10px 13px;min-height:54px}
  .sc .nm b{font-size:12.5px}
  .sc .nm i{font-size:11px}
@@ -2179,7 +2185,7 @@ drawQuiz();
 /* ═════ PREDANÉ VOZIDLÁ ═════ */
 const PREDANE=[
  {m:'Hyundai',v:'IONIQ 5 RWD',r:2021,i:'ioniq5_2021'},
- {m:'BMW',v:'i4 M50',r:2023,i:'i4_m50_2023'},
+ {m:'BMW',v:'i4 M50',r:2023,i:'i4_m50_2023',t:'bmw-i4-m50'},   /* t = adresa testu v /testy/ */
  {m:'Tesla',v:'Model 3 Highland',r:2024,i:'car_embedded_16'},
  {m:'BMW',v:'iX',r:2023,i:'car_embedded_14'},
  {m:'Škoda',v:'Enyaq RS Coupé',r:2023,i:'car_embedded_13'},
@@ -2200,13 +2206,14 @@ const PREDANE=[
 ];
 (function(){
  const tr=document.getElementById('soldTrack');if(!tr)return;
- const karta=c=>'<button type="button" class="sc" data-auto="'+c.m+' '+c.v+' ('+c.r+')" '+
+ const karta=c=>(c.t?'<div class="scw">':'')+'<button type="button" class="sc" data-auto="'+c.m+' '+c.v+' ('+c.r+')" '+
   'aria-label="Chcem podobné auto ako '+c.m+' '+c.v+'">'+
   '<div class="ph">'+
   '<img src="'+ZAKLAD+'images-web/predane/'+c.i+'.jpg" alt="'+c.m+' '+c.v+'" width="660" height="440" loading="lazy" decoding="async">'+
   '<span class="ov"><em>Chcem podobné auto '+ARW+'</em></span></div>'+
   '<div class="nm"><b>'+c.m+' '+c.v+'</b><i>'+c.r+'</i></div>'+
-  '<span class="tap">Chcem podobné auto '+ARW+'</span></button>';
+  '<span class="tap">Chcem podobné auto '+ARW+'</span></button>'+
+  (c.t?'<a class="sc-t" href="'+ZAKLAD+'testy/'+c.t+'/" aria-label="Prečítať test '+c.m+' '+c.v+'">Prečítať test '+ARW+'</a></div>':'');
  const h=PREDANE.map(karta).join('');
  tr.innerHTML=h+h;
 
