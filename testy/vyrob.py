@@ -120,7 +120,7 @@ def blok(t, b):
 
 def karta(t):
     return (f'<a class="tk{" r" if t["smer"] == "vpravo" else ""}" href="/testy/{t["adresa"]}/"><span class="ph"><img src="/testy/{t["adresa"]}/{t["karta"]}.jpg" alt="" loading="lazy" width="1440" height="1080"></span>'
-            f'<span class="tx"><span class="m">{nz(t["auto"])}</span><span class="n">{nz(t["podtitul"])}</span><span class="d">Test: {t["mesiac"]}{", auto je už predané" if t.get("predane") else ""}</span><i>Čítať test {ARW}</i></span></a>')
+            f'<span class="tx"><span class="m">{nz(t["auto"])}</span><span class="n">{nz(t["podtitul"])}</span><span class="d">Test: {t["mesiac"]}</span><i>Čítať test {ARW}</i></span></a>')
 
 
 def stranka(t, auto, ine, hd, ft):

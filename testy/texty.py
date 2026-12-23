@@ -378,6 +378,6 @@ GLE350DE = dict(
     fotky=['01', '02', '03', '04', '05', '06', '07'],
 )
 
-# Už predané autá idú na koniec zoznamu; na titulke a v Poradni sa neukazujú, v /testy/ majú pri mesiaci „predané“.
+# Už predané autá idú na koniec zoznamu; na titulke a v Poradni sa neukazujú. V /testy/ bez poznámky o predaji (Lubo 23. 12.).
 # Poradie: v tomto poradí sú na titulke aj v /testy/, prvé dva aj v Poradni. MINI naschvál posledné (Lubo 23. 12.: už má záujemcov).
 TESTY = [C300E, V220D, E220D, RIFTER, TOUAREG, MINI, I4M50, GLE350DE]
