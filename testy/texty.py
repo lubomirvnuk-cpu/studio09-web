@@ -42,7 +42,7 @@ E220D = dict(
          'A jedna všeobecná rada: nekupujte diesel, ak jazdíte päť kilometrov do práce a späť. Potrebuje sa zohriať a prečistiť si filter. Na krátke trasy vám radšej poradím niečo iné.'),
     ],
     zaver=dict(nadpis='Naše E-čko', foto=('02', 'Mercedes E 220 d Avantgarde z ponuky Studio09'),
-               text=['Jeden majiteľ, 28 000 km, záruka do novembra 2027, letná aj zimná sada pneumatík v cene. Stojí 49 900 € s DPH, bez DPH 40 569 €, s možnosťou odpočtu. Stále s vôňou novoty a bez akýchkoľvek problémov tak, ako očakávate od predvádzačky u dílera.'],
+               text=['Jeden majiteľ, 30 000 km, záruka do novembra 2027, letná aj zimná sada pneumatík v cene. Stojí 49 900 € s DPH, bez DPH 40 569 €, s možnosťou odpočtu. Stále s vôňou novoty a bez akýchkoľvek problémov tak, ako očakávate od predvádzačky u dílera.'],
                verdikt='Kupujte ho, ak veľa jazdíte a chcete prísť oddýchnutí. Nekupujte ho, ak hľadáte športovca. Toto auto nesúťaží, toto auto cestuje.'),
     otazky=[('Koľko spotrebuje Mercedes E 220 d?', 'Výrobca udáva 4,8 litra. V testoch vychádzalo 6,2 až 6,6 litra pri svižnejšej jazde, pokojný vodič sa pod 5 litrov dostane bez akýchkoľvek ťažkostí. Ja v kombinovanom režime registrujem hodnotu 4,7 litra.'),
             ('Je E 220 d hybrid?', 'Je to mild hybrid. Elektromotor pomáha pri rozbehu, len na elektrinu však auto nejazdí a nabíjať ho netreba.'),
